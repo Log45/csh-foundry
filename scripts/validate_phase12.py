@@ -20,7 +20,11 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("--browser", action="store_true")
 parser.add_argument("--full", action="store_true")
+parser.add_argument("--datasets", action="store_true", help="Include dataset storage regression")
+parser.add_argument("--browser-spec", help="Run one Playwright spec with --browser")
 args = parser.parse_args()
+if args.browser_spec and not args.browser:
+    parser.error("--browser-spec requires --browser")
 project = "phase12-" + uuid4().hex[:12]
 with socket.socket() as sock:
     sock.bind(("127.0.0.1", 0))
@@ -106,9 +110,23 @@ with tempfile.TemporaryDirectory(prefix="foundry-phase12-") as directory:
         if args.full:
             run("uv", "run", "python", "scripts/validate_phase11.py")
         else:
-            run("uv", "run", "pytest", "services/api/tests/test_artifacts.py", "-ra", "--tb=short")
+            run(
+                "uv",
+                "run",
+                "pytest",
+                "services/api/tests/test_artifacts.py",
+                *(["services/api/tests/test_datasets.py"] if args.datasets else []),
+                "-ra",
+                "--tb=short",
+            )
         if args.browser:
-            run("uv", "run", "python", "scripts/test_studio.py")
+            run(
+                "uv",
+                "run",
+                "python",
+                "scripts/test_studio.py",
+                *([args.browser_spec] if args.browser_spec else []),
+            )
     finally:
         subprocess.run(
             compose + ["down", "--volumes", "--remove-orphans"], cwd=root, env=env, check=True

@@ -12,6 +12,7 @@ import {
 import { Field, Notice, Task, useTask } from "./ui";
 import { Sharing } from "@/features/sharing";
 import { ShareClaim, usePendingInvitation } from "@/features/share-claim";
+import { Files } from "@/features/files/browser";
 import { Projects } from "@/features/projects";
 import { Manager } from "@/features/manager";
 import { Explorer, Actions } from "@/features/explorer";
@@ -46,6 +47,30 @@ export function Workspace() {
       version: "1.0.0",
     }),
     [offset, setOffset] = useState(0);
+  useEffect(() => {
+    const sync = () => {
+      const view = new URLSearchParams(window.location.search).get("workspace");
+      if (!view) setTab("manager");
+      else if (
+        [
+          "files",
+          "projects",
+          "sharing",
+          "observability",
+          "manager",
+          "explorer",
+          "actions",
+          "objects",
+          "ingestion",
+          "semantic",
+        ].includes(view)
+      )
+        setTab(view);
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
   const projectScope = `${session?.tenant ?? ""}:${session?.me?.principal.principal_id ?? ""}:${session?.csrf ?? ""}`;
   const [projectContext, setProjectContext] = useState({ scope: "", id: "" });
   const rememberProject = useCallback(
@@ -235,6 +260,7 @@ export function Workspace() {
       />
     );
   const navigation = [
+    ["files", "Files", "project:read"],
     ["projects", "Projects", "project:read"],
     ["sharing", "Sharing", "tenant:read"],
     ["observability", "Lineage & observability", "project:read"],
@@ -340,7 +366,12 @@ export function Workspace() {
               key={key}
               aria-current={tab === key ? "page" : undefined}
               onClick={() => {
-                if (navigate()) setTab(key);
+                if (navigate()) {
+                  const url = new URL(window.location.href);
+                  url.searchParams.set("workspace", key);
+                  window.history.pushState(window.history.state, "", url);
+                  setTab(key);
+                }
               }}
             >
               {label}
@@ -430,6 +461,27 @@ export function Workspace() {
             </button>
           </details>
         )}
+        {tab === "files" && session.tenant && can("project:read") && (
+          <ArtifactContext.Provider
+            value={{ csrf: session.csrf, tenant: session.tenant }}
+          >
+            <Files
+              key={projectScope}
+              api={api}
+              can={can}
+              session={session}
+              manage={(id) => {
+                rememberProject(id);
+                setTab("projects");
+              }}
+              open={(ontology) => {
+                if (!navigate()) return;
+                setId(ontology);
+                setTab("manager");
+              }}
+            />
+          </ArtifactContext.Provider>
+        )}
         {tab === "projects" && session.tenant && can("project:read") && (
           <ArtifactContext.Provider
             value={{ csrf: session.csrf, tenant: session.tenant ?? "" }}
@@ -467,15 +519,18 @@ export function Workspace() {
                 refresh={loadOntologies}
               />
             )}
-            {tab !== "manager" && tab !== "projects" && !active && (
-              <Task title="Publish and activate a schema">
-                <p>
-                  Operational tools require an active published schema. Use
-                  Ontology Manager to author, validate, publish and activate a
-                  version.
-                </p>
-              </Task>
-            )}
+            {tab !== "manager" &&
+              tab !== "projects" &&
+              tab !== "files" &&
+              !active && (
+                <Task title="Publish and activate a schema">
+                  <p>
+                    Operational tools require an active published schema. Use
+                    Ontology Manager to author, validate, publish and activate a
+                    version.
+                  </p>
+                </Task>
+              )}
             {active && tab === "explorer" && can("object:query") && (
               <Explorer api={api} id={id} schema={active.definition} />
             )}

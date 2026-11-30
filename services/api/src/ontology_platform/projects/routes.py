@@ -5,6 +5,8 @@ from fastapi import APIRouter, Depends, Query, Request
 
 from ontology_platform.dependencies import get_principal
 from ontology_platform.projects.contracts import (
+    BrowsePage,
+    BrowseQuery,
     CatalogImport,
     CreateFolder,
     CreateProject,
@@ -169,3 +171,10 @@ def shares(
 @router.put("/resources/{resource_id}/shares", response_model=ResourceView)
 def share(resource_id: UUID, body: ShareChange, actor: Actor, svc: Service) -> ResourceView:
     return svc.share(actor, resource_id, body)
+
+
+@router.get("/files/browse", response_model=BrowsePage, tags=["files"])
+def browse_files(actor: Actor, svc: Service, query: Annotated[BrowseQuery, Query()]) -> BrowsePage:
+    from ontology_platform.projects.browse import browse
+
+    return browse(svc, actor, query)

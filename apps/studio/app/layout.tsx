@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { cookies } from "next/headers";
+import { ThemeToggle } from "@/components/theme-toggle";
 import "@xyflow/react/dist/style.css";
 import "./style.css";
 export const metadata: Metadata = {
@@ -28,9 +30,17 @@ export default async function Layout({
   children: React.ReactNode;
 }) {
   await connection();
+  const preference = (await cookies()).get("foundry-theme")?.value;
+  const theme =
+    preference === "light" || preference === "dark" ? preference : undefined;
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" data-theme={theme}>
+      <body>
+        <div className="theme-toolbar" role="group" aria-label="Appearance">
+          <ThemeToggle initialTheme={theme} />
+        </div>
+        {children}
+      </body>
     </html>
   );
 }

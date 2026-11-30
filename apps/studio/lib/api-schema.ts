@@ -498,6 +498,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/browse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Browse Files */
+        get: operations["browse_files_api_v1_files_browse_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{project_id}/applications": {
         parameters: {
             query?: never;
@@ -4296,6 +4313,23 @@ export interface components {
              */
             updated_at: string;
         };
+        /** BrowsePage */
+        BrowsePage: {
+            /**
+             * Paging Limit Reached
+             * @default false
+             */
+            paging_limit_reached?: boolean;
+            /** Entries */
+            entries: components["schemas"]["FileEntry"][];
+            /** Breadcrumbs */
+            breadcrumbs: components["schemas"]["LocationPart"][];
+            project: components["schemas"]["ProjectView"] | null;
+            /** Has More */
+            has_more: boolean;
+            /** Next Offset */
+            next_offset: number | null;
+        };
         /** CatalogImport */
         CatalogImport: {
             /** Ontology Id */
@@ -5212,6 +5246,39 @@ export interface components {
              */
             freshness: "CURRENT" | "STALE" | "UNKNOWN";
         };
+        /** FileEntry */
+        FileEntry: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "project" | "folder" | "resource";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Parent Id */
+            parent_id: string | null;
+            /** Resource Type */
+            resource_type: string;
+            /** Updated At */
+            updated_at: string | null;
+            /** Updated By */
+            updated_by: string | null;
+            /** Location */
+            location: components["schemas"]["LocationPart"][];
+            project?: components["schemas"]["ProjectView"] | null;
+            folder?: components["schemas"]["FolderView"] | null;
+            resource?: components["schemas"]["ResourceView"] | null;
+        };
         /** FolderView */
         FolderView: {
             /** Name */
@@ -5908,6 +5975,21 @@ export interface components {
              */
             kind: "literal";
             value: components["schemas"]["JsonValue"];
+        };
+        /** LocationPart */
+        LocationPart: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "project" | "folder";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** Manual */
         Manual: {
@@ -9543,6 +9625,45 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ResourceView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    browse_files_api_v1_files_browse_get: {
+        parameters: {
+            query?: {
+                scope?: "all" | "projects" | "project" | "folder" | "shared";
+                project_id?: string | null;
+                folder_id?: string | null;
+                search?: string;
+                resource_type?: ("ONTOLOGY_OBJECT_TYPE" | "ONTOLOGY_LINK_TYPE" | "ONTOLOGY_ACTION" | "ONTOLOGY_VERSION") | ("ARTIFACT" | "DATASET" | "PIPELINE" | "MAPPING" | "MEDIA_SET" | "FUNCTION" | "AUTOMATION" | "APPLICATION") | null;
+                sort?: "name" | "type" | "modified";
+                direction?: "asc" | "desc";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowsePage"];
                 };
             };
             /** @description Validation Error */

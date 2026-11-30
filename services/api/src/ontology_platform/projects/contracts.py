@@ -137,3 +137,58 @@ class CatalogImport(Model):
     offset: int = Field(default=0, ge=0, le=10000)
     limit: int = Field(default=50, ge=1, le=100)
     folder_id: UUID | None = None
+
+
+class BrowseQuery(Model):
+    scope: Literal["all", "projects", "project", "folder", "shared"] = "all"
+    project_id: UUID | None = None
+    folder_id: UUID | None = None
+    search: str = Field(default="", max_length=200)
+    resource_type: (
+        Kind
+        | Literal[
+            "ARTIFACT",
+            "DATASET",
+            "PIPELINE",
+            "MAPPING",
+            "MEDIA_SET",
+            "FUNCTION",
+            "AUTOMATION",
+            "APPLICATION",
+        ]
+        | None
+    ) = None
+    sort: Literal["name", "type", "modified"] = "name"
+    direction: Literal["asc", "desc"] = "asc"
+    limit: int = Field(default=50, ge=1, le=100)
+    offset: int = Field(default=0, ge=0, le=10000)
+
+
+class LocationPart(Model):
+    kind: Literal["project", "folder"]
+    id: UUID
+    name: str
+
+
+class FileEntry(Model):
+    kind: Literal["project", "folder", "resource"]
+    id: UUID
+    name: str
+    project_id: UUID
+    parent_id: UUID | None
+    resource_type: str
+    updated_at: datetime | None
+    updated_by: str | None
+    location: list[LocationPart]
+    project: ProjectView | None = None
+    folder: FolderView | None = None
+    resource: ResourceView | None = None
+
+
+class BrowsePage(Model):
+    paging_limit_reached: bool = False
+    entries: list[FileEntry]
+    breadcrumbs: list[LocationPart]
+    project: ProjectView | None
+    has_more: bool
+    next_offset: int | None

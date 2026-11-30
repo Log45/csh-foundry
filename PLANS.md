@@ -3764,3 +3764,21 @@ PostgreSQL owner may also be the runtime account; no second application role is 
 exception is limited to ownership checks and does not relax application security or constraints.
 No new schema migration, roadmap subsystem or target deployment is authorized by this task.
 
+
+
+## Approved scoped task — Files navigation (2026-11-30)
+
+The user's explicit approval authorizes the Compass inspired Files navigation release:
+an additive authorized unified browse API; URL-based Files navigation, search, filters,
+sort, paging and details; existing editors and governed creation/mutation/sharing flows;
+and tests and validation evidence. No deployment, shared-environment mutation, new
+roadmap subsystem, or unrelated phase completion is authorized. See
+`docs/development/files-navigation-report.md` for implementation and validation status.
+
+
+## Approved scoped task — Studio theme toggle (2026-11-30)
+
+The user authorizes a light/dark toggle at the top of Studio and a Files browser that
+uses the selected Studio palette. Persist only the browser display preference; preserve
+existing session/security and Files behavior. No API or database migration is required.
+See `docs/development/studio-theme-report.md` for executed validation and limitations.

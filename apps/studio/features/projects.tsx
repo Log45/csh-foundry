@@ -1,15 +1,17 @@
 "use client";
-import { ApplicationPanel, CreateApplicationPanel } from "./applications";
-import { CreateGovernedPanel, GovernedPanel } from "./governed-processing";
-import { CreateMappingPanel, MappingPanel } from "@/features/mappings";
-import { CreatePipelinePanel, PipelinePanel } from "@/features/pipelines";
-import { CreateDatasetPanel, DatasetPanel } from "@/features/datasets";
+import { CreateApplicationPanel } from "./applications";
+import { CreateGovernedPanel } from "./governed-processing";
+import { CreateMappingPanel } from "@/features/mappings";
+import { CreatePipelinePanel } from "@/features/pipelines";
+import { CreateDatasetPanel } from "@/features/datasets";
 import { useEffect, useState } from "react";
-import { ArtifactPanel, CreateArtifactPanel } from "./artifacts";
+import { CreateArtifactPanel } from "./artifacts";
 
 import type { Client } from "@/lib/api";
 import type { components } from "@/lib/api-schema";
 import { Field, Notice, Task, useTask } from "@/components/ui";
+
+import { ResourceOpener } from "./files/resource-opener";
 
 type Project = components["schemas"]["ProjectView"];
 type Folder = components["schemas"]["FolderView"];
@@ -74,7 +76,10 @@ export function Projects({
       if (valid) {
         setProjects(rows);
         select((current) =>
-          rows.some((p) => p.id === current) ? current : (rows[0]?.id ?? ""),
+          rows.some((p) => p.id === current) ||
+          (!!initialProjectId && current === initialProjectId)
+            ? current
+            : (rows[0]?.id ?? ""),
         );
       }
     })()
@@ -93,7 +98,27 @@ export function Projects({
       valid = false;
     };
   }, [api, offset, refresh]);
-  const project = projects.find((p) => p.id === selected);
+  const [linkedProject, setLinkedProject] = useState<Project>();
+  useEffect(() => {
+    if (!initialProjectId) return;
+    let live = true;
+    setLinkedProject(undefined);
+    api<Project>(`${base}/${initialProjectId}`)
+      .then((p) => {
+        if (live) {
+          setLinkedProject(p);
+        }
+      })
+      .catch(() => {
+        if (live) setReadError("Project unavailable");
+      });
+    return () => {
+      live = false;
+    };
+  }, [api, initialProjectId, refresh]);
+  const project =
+    projects.find((p) => p.id === selected) ??
+    (linkedProject?.id === selected ? linkedProject : undefined);
   return (
     <>
       <Task title="Projects">
@@ -109,6 +134,10 @@ export function Projects({
         <Field label="Project">
           <select value={selected} onChange={(e) => select(e.target.value)}>
             <option value="">Select Project</option>
+            {linkedProject &&
+              !projects.some((p) => p.id === linkedProject.id) && (
+                <option value={linkedProject.id}>{linkedProject.name}</option>
+              )}
             {projects.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name} ({p.role}, {p.state})
@@ -346,47 +375,7 @@ function ProjectBrowser({
       )}
       <h3>Resources</h3>
       {writable && (
-        <CreateApplicationPanel
-          api={api}
-          project={project.id}
-          folder={folder ?? null}
-          reload={reload}
-        />
-      )}
-      {writable && (
-        <CreateGovernedPanel
-          api={api}
-          project={project.id}
-          folder={folder ?? null}
-          reload={reload}
-        />
-      )}
-      {writable && (
-        <CreateArtifactPanel
-          api={api}
-          project={project.id}
-          folder={folder ?? null}
-          reload={reload}
-        />
-      )}
-      {writable && (
-        <CreateDatasetPanel
-          api={api}
-          project={project.id}
-          folder={folder ?? null}
-          reload={reload}
-        />
-      )}
-      {writable && (
-        <CreatePipelinePanel
-          api={api}
-          project={project.id}
-          folder={folder ?? null}
-          reload={reload}
-        />
-      )}
-      {writable && (
-        <CreateMappingPanel
+        <ResourceCreation
           api={api}
           project={project.id}
           folder={folder ?? null}
@@ -433,56 +422,12 @@ function ProjectBrowser({
             Resource ID: <code>{r.id}</code>
           </p>
           <p>{r.description}</p>
-          {["MEDIA_SET", "FUNCTION", "AUTOMATION"].includes(r.resource_type) ? (
-            <GovernedPanel
-              key={r.id}
-              api={api}
-              resource={r.id}
-              family={
-                r.resource_type === "MEDIA_SET"
-                  ? "media-sets"
-                  : r.resource_type === "FUNCTION"
-                    ? "functions"
-                    : "automations"
-              }
-              writable={r.project_id === project.id && writable}
-            />
-          ) : r.resource_type === "MAPPING" ? (
-            <MappingPanel
-              api={api}
-              mapping={r.id}
-              writable={r.project_id === project.id && writable}
-            />
-          ) : r.resource_type === "APPLICATION" ? (
-            <ApplicationPanel
-              application={r.id}
-              project={project.id}
-              writable={r.project_id === project.id && writable}
-            />
-          ) : r.resource_type === "PIPELINE" ? (
-            <PipelinePanel
-              api={api}
-              project={project.id}
-              pipeline={r.id}
-              writable={r.project_id === project.id && writable}
-            />
-          ) : r.resource_type === "DATASET" ? (
-            <DatasetPanel
-              api={api}
-              dataset={r.id}
-              writable={r.project_id === project.id && writable}
-            />
-          ) : r.resource_type === "ARTIFACT" ? (
-            <ArtifactPanel
-              api={api}
-              artifact={r.id}
-              writable={r.project_id === project.id && writable}
-            />
-          ) : (
-            <button onClick={() => r.ontology_id && open(r.ontology_id)}>
-              Open ontology in Manager
-            </button>
-          )}
+          <ResourceOpener
+            api={api}
+            resource={r}
+            writable={r.project_id === project.id && writable}
+            open={open}
+          />
           {r.project_id === project.id && writable && (
             <AssetEdit
               key={`${r.id}-${r.revision}`}
@@ -494,7 +439,7 @@ function ProjectBrowser({
             />
           )}
           {r.project_id === project.id && manage && (
-            <Sharing
+            <ResourceSharing
               key={`share-${r.id}-${r.revision}`}
               api={api}
               resource={r}
@@ -725,7 +670,7 @@ function AssetEdit({
     </details>
   );
 }
-function Sharing({
+export function ResourceSharing({
   api,
   resource,
   reload,
@@ -787,5 +732,58 @@ function Sharing({
         </button>
       ))}
     </details>
+  );
+}
+
+export function ResourceCreation({
+  api,
+  project,
+  folder,
+  reload,
+}: {
+  api: Client;
+  project: string;
+  folder: string | null;
+  reload: () => void;
+}) {
+  return (
+    <>
+      <CreateApplicationPanel
+        api={api}
+        project={project}
+        folder={folder}
+        reload={reload}
+      />
+      <CreateGovernedPanel
+        api={api}
+        project={project}
+        folder={folder}
+        reload={reload}
+      />
+      <CreateArtifactPanel
+        api={api}
+        project={project}
+        folder={folder}
+        reload={reload}
+      />
+      <CreateDatasetPanel
+        api={api}
+        project={project}
+        folder={folder}
+        reload={reload}
+      />
+      <CreatePipelinePanel
+        api={api}
+        project={project}
+        folder={folder}
+        reload={reload}
+      />
+      <CreateMappingPanel
+        api={api}
+        project={project}
+        folder={folder}
+        reload={reload}
+      />
+    </>
   );
 }

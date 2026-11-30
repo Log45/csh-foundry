@@ -45,6 +45,11 @@ if durable and app_directory != ROOT / "apps/studio":
     raise ValueError("Standalone durable browser validation is supported only for Studio")
 if durable:
     shutil.copytree(
+        ROOT / "apps/studio/public",
+        ROOT / "apps/studio/.next/standalone/public",
+        dirs_exist_ok=True,
+    )
+    shutil.copytree(
         ROOT / "apps/studio/.next/static",
         ROOT / "apps/studio/.next/standalone/.next/static",
         dirs_exist_ok=True,

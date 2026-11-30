@@ -149,3 +149,33 @@ it("carries a private claim through reload and workspace naming", async () => {
   await screen.findByRole("button", { name: "Shared with me" });
   expect(Object.values(sessionStorage)).not.toContain(key + "." + secret);
 });
+
+it("opens Files for a Project reader with no ontology selection", async () => {
+  window.history.replaceState(null, "", "/?workspace=files");
+  mocks.session.mockResolvedValue({
+    csrf: "files",
+    tenant: "tenant",
+    tenants: [{ id: "tenant", name: "Tenant" }],
+    me: {
+      principal: { principal_id: "reader" },
+      permissions: ["project:read"],
+    },
+  });
+  mocks.api.mockImplementation(async (path: string) =>
+    path.startsWith("/api/v1/files/browse")
+      ? {
+          entries: [],
+          breadcrumbs: [],
+          project: null,
+          has_more: false,
+          next_offset: null,
+        }
+      : [],
+  );
+  render(<Workspace />);
+  await screen.findByText("This location is empty");
+  expect(
+    screen.queryByRole("heading", { name: "Publish and activate a schema" }),
+  ).toBeNull();
+  window.history.replaceState(null, "", "/");
+});

@@ -83,11 +83,11 @@ it("rejects stale Project list results after a newer refresh", async () => {
 it("restores an authorized selected Project instead of the first discovery result", async () => {
   const second = { ...project, id: "second", name: "Project B" };
   const api = vi.fn(async (path: string) =>
-    path.includes("?limit") &&
-    !path.includes("/folders") &&
-    !path.includes("/resources")
-      ? [project, second]
-      : [],
+    path === "/api/v1/projects/second"
+      ? second
+      : path.startsWith("/api/v1/projects?")
+        ? [project, second]
+        : [],
   );
   const selected = vi.fn();
   render(
@@ -104,4 +104,25 @@ it("restores an authorized selected Project instead of the first discovery resul
     "second",
   );
   expect(selected).toHaveBeenCalledWith("second");
+});
+
+it("resolves a deep linked Project beyond the discovery page", async () => {
+  const linked = { ...project, id: "later", name: "Later Project" };
+  const api = vi.fn(async (path: string) =>
+    path === "/api/v1/projects/later"
+      ? linked
+      : path.startsWith("/api/v1/projects?")
+        ? [project]
+        : [],
+  );
+  render(
+    <Projects
+      api={api as Client}
+      can={() => false}
+      open={() => {}}
+      initialProjectId="later"
+    />,
+  );
+  await screen.findByRole("heading", { name: "Later Project" });
+  expect(api).toHaveBeenCalledWith("/api/v1/projects/later");
 });

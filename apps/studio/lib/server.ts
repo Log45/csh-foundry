@@ -665,6 +665,10 @@ export function allowed(path: string, method: string) {
           "folder_id",
           "search",
           "shared",
+          "scope",
+          "project_id",
+          "resource_type",
+          "sort",
         ].includes(k),
     )
   )
