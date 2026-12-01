@@ -618,6 +618,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/studio/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Items */
+        get: operations["search_items_api_v1_studio_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/search/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Search Open */
+        post: operations["search_open_api_v1_studio_search_open_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{project_id}/applications": {
         parameters: {
             query?: never;
@@ -7516,6 +7550,66 @@ export interface components {
             previous: components["schemas"]["JsonValue"];
             proposed: components["schemas"]["JsonValue"];
         };
+        /** SearchOpen */
+        SearchOpen: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "app" | "resource" | "project" | "folder";
+            /** Id */
+            id: string;
+            /** Project Id */
+            project_id?: string | null;
+            /**
+             * Mode
+             * @default view
+             * @enum {string}
+             */
+            mode?: "view" | "edit" | "run";
+            /** Ontology Id */
+            ontology_id?: string | null;
+        };
+        /** SearchPage */
+        SearchPage: {
+            /** Results */
+            results: components["schemas"]["SearchResult"][];
+            /** Next Offset */
+            next_offset: number | null;
+            /** Has More */
+            has_more: boolean;
+        };
+        /** SearchResult */
+        SearchResult: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "app" | "resource" | "project" | "folder";
+            /** Id */
+            id: string;
+            /** Project Id */
+            project_id?: string | null;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Resource Type */
+            resource_type: string;
+            /**
+             * Published
+             * @default false
+             */
+            published?: boolean;
+            /** Updated At */
+            updated_at?: string | null;
+            file?: components["schemas"]["FileEntry"] | null;
+        };
+        /** SearchTarget */
+        SearchTarget: {
+            /** Target */
+            target: string;
+        };
         /** ShareChange */
         ShareChange: {
             /** Expected Revision */
@@ -10111,6 +10205,79 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_items_api_v1_studio_search_get: {
+        parameters: {
+            query?: {
+                q?: string;
+                mode?: "quick" | "full";
+                kind?: "all" | "app" | "project" | "folder" | "resource";
+                resource_type?: ("ONTOLOGY_OBJECT_TYPE" | "ONTOLOGY_LINK_TYPE" | "ONTOLOGY_ACTION" | "ONTOLOGY_VERSION" | "ARTIFACT" | "DATASET" | "PIPELINE" | "MAPPING" | "MEDIA_SET" | "FUNCTION" | "AUTOMATION" | "APPLICATION") | null;
+                project_id?: string | null;
+                folder_id?: string | null;
+                creator?: string | null;
+                updated_after?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_open_api_v1_studio_search_open_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchOpen"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchTarget"];
                 };
             };
             /** @description Validation Error */

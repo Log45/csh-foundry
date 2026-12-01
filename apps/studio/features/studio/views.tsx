@@ -154,9 +154,12 @@ export function StudioSidebar({
           {key[0].toUpperCase() + key.slice(1)}
         </button>
       ))}
-      <span className="studio-search" aria-disabled="true">
-        Search · coming later
-      </span>
+      <button
+        className="studio-search"
+        onClick={() => window.dispatchEvent(new Event("studio-search"))}
+      >
+        Search
+      </button>
       {section(
         "recent",
         "Recent apps",
@@ -452,8 +455,8 @@ export function Settings({ studio }: { studio: Studio }) {
             </button>
           </div>
           <p>
-            Disabling history clears existing history. Search is deferred to
-            release C1. Profile and identity-provider administration are outside
+            Disabling history clears existing history. Search queries are not
+            saved. Profile and identity-provider administration are outside
             these settings.
           </p>
         </form>

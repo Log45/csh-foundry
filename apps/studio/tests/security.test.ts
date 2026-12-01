@@ -294,3 +294,22 @@ it("requests profile only for opted-in Keycloak clients with advertised support"
     "openid",
   );
 });
+
+it("allows C1 query parameters only on the generated search route", () => {
+  expect(
+    allowed(
+      "/api/v1/studio/search?q=%25_%E6%9D%B1%E4%BA%AC&mode=quick&kind=all&limit=12",
+      "GET",
+    ),
+  ).toBe(true);
+  expect(
+    allowed(
+      "/api/v1/studio/search?creator=user&updated_after=2026-12-01T00%3A00%3A00Z",
+      "GET",
+    ),
+  ).toBe(true);
+  expect(allowed("/api/v1/projects?q=unrelated", "GET")).toBe(false);
+  expect(
+    allowed("/api/v1/studio/search?redirect=https://evil.invalid", "GET"),
+  ).toBe(false);
+});

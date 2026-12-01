@@ -1,0 +1,10 @@
+
+> test:consumer
+> node scripts/smoke_sdk_consumer.mjs
+
+PASS packed ESM imports, declarations, peer resolution and negative public types
+npm notice
+npm notice New minor version of npm available! 11.12.1 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice

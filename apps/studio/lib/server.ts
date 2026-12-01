@@ -649,6 +649,9 @@ export function allowed(path: string, method: string) {
     [...new URLSearchParams(search).keys()].some(
       (k) =>
         ![
+          ...(pathname === "/api/v1/studio/search"
+            ? ["q", "mode", "kind", "creator", "updated_after"]
+            : []),
           "days",
           "batch",
           "output",

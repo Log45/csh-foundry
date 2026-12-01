@@ -83,6 +83,8 @@ manifest = {
     ],
     "pipelines": [],
     "studio": [
+        ("search", "get", "/studio/search"),
+        ("searchOpen", "post", "/studio/search/open"),
         ("get", "get", "/studio/personalization"),
         ("save", "put", "/studio/personalization"),
         ("favorite", "put", "/studio/favorites"),

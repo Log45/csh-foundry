@@ -228,6 +228,10 @@ class StudioService(ProjectService):
                 target = "/?" + urlencode(params)
             if StudioPreferences.model_validate(row.preferences).history_enabled:
                 raw = identity.model_dump(mode="json")
-                row.recent = ([raw] + [x for x in row.recent if x != raw])[:50]
-                row.revision += 1
+                # The explicit launcher and mounted direct/runtime resolver may both confirm
+                # one navigation. Consecutive confirmation must not create another history event.
+                recent = ([raw] + [x for x in row.recent if x != raw])[:50]
+                if recent != row.recent:
+                    row.recent = recent
+                    row.revision += 1
             return StudioLaunch(target=target, item=item)

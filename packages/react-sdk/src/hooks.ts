@@ -636,6 +636,23 @@ export function usePipelinesVisualize(
     options,
   );
 }
+export function useStudioSearch(
+  input: EndpointInput["studio.search"],
+  options?: QueryOptions,
+) {
+  return useFoundryQuery(
+    "studio.search",
+    input,
+    (c, signal) => c.studio.search(input, { signal }),
+    options,
+  );
+}
+export function useStudioSearchOpen() {
+  return useFoundryMutation<
+    EndpointInput["studio.searchOpen"],
+    EndpointOutput["studio.searchOpen"]
+  >((c, input) => c.studio.searchOpen(input));
+}
 export function useStudioGet(
   input: EndpointInput["studio.get"],
   options?: QueryOptions,

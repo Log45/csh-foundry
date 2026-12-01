@@ -3793,3 +3793,12 @@ session and governance boundaries must remain compatible. Only releases A and B 
 authorized; global search C1 and later releases remain deferred. No deployment, shared
 database mutation, identity-provider administration or production certification is authorized.
 See ADR 0055 and docs/development/studio-shell-report.md for decisions and executed evidence.
+
+
+## Approved scoped task — Global search C1 (2026-12-01)
+
+The explicit user request authorizes permission-aware global Quicksearch and full Search in
+Studio, additive PostgreSQL indexes/migrations, governed services, generated SDK contracts,
+frontend, tests and documentation. Preserve A/B and unrelated changes. Stop after C1; C2
+object/content enrichment and D Files creation remain deferred. No deployment, shared database
+mutation or identity-provider changes are authorized. See docs/development/global-search-c1-report.md.

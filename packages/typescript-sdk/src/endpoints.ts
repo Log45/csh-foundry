@@ -204,6 +204,10 @@ export interface EndpointInput {
   "pipelines.visualize": Input<
     operations["graph_visualize_api_v1_pipelines__pipeline_id__definitions__definition_id__visualize_post"]
   >;
+  "studio.search": Input<operations["search_items_api_v1_studio_search_get"]>;
+  "studio.searchOpen": Input<
+    operations["search_open_api_v1_studio_search_open_post"]
+  >;
   "studio.get": Input<operations["get_api_v1_studio_personalization_get"]>;
   "studio.save": Input<operations["save_api_v1_studio_personalization_put"]>;
   "studio.favorite": Input<operations["favorite_api_v1_studio_favorites_put"]>;
@@ -557,6 +561,10 @@ export interface EndpointOutput {
   >;
   "pipelines.visualize": Output<
     operations["graph_visualize_api_v1_pipelines__pipeline_id__definitions__definition_id__visualize_post"]
+  >;
+  "studio.search": Output<operations["search_items_api_v1_studio_search_get"]>;
+  "studio.searchOpen": Output<
+    operations["search_open_api_v1_studio_search_open_post"]
   >;
   "studio.get": Output<operations["get_api_v1_studio_personalization_get"]>;
   "studio.save": Output<operations["save_api_v1_studio_personalization_put"]>;
@@ -1364,6 +1372,16 @@ export function endpoints(send: Transport) {
         ),
     },
     studio: {
+      search: (
+        input: EndpointInput["studio.search"],
+        options?: RequestOptions,
+      ): Promise<EndpointOutput["studio.search"]> =>
+        send("GET", "/api/v1/studio/search", input, true, options),
+      searchOpen: (
+        input: EndpointInput["studio.searchOpen"],
+        options?: RequestOptions,
+      ): Promise<EndpointOutput["studio.searchOpen"]> =>
+        send("POST", "/api/v1/studio/search/open", input, false, options),
       get: (
         input: EndpointInput["studio.get"],
         options?: RequestOptions,

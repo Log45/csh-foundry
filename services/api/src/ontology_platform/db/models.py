@@ -1468,6 +1468,12 @@ class Resource(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     __table_args__ = (
+        Index(
+            "ix_resource_search",
+            text("to_tsvector('simple'::regconfig, (name::text || ' '::text) || description)"),
+            postgresql_using="gin",
+            postgresql_where=text("state = 'ACTIVE'"),
+        ),
         ForeignKeyConstraint(["tenant_id", "project_id"], ["projects.tenant_id", "projects.id"]),
         ForeignKeyConstraint(
             ["tenant_id", "project_id", "folder_id"],

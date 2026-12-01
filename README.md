@@ -217,8 +217,9 @@ holds immutable binary content. No Rust accelerator, Spark engine, arbitrary use
 Code Workspace/IDE hosting or ownership-transfer API is implemented. Target OKD4, live
 organizational identity and production release gates still require separate acceptance.
 
-Studio now includes Home, an Applications library, a customizable sidebar and PostgreSQL-backed
-user preferences. See [Studio shell](docs/architecture/studio-shell.md),
-[API contracts](docs/api/studio.md), and [validation evidence](docs/development/studio-shell-report.md).
-Apply additive migration `0031_studio_personalization` only to an approved target before starting
+Studio now includes Home, an Applications library, global Quicksearch and full Search, a
+customizable sidebar and PostgreSQL-backed user preferences. See [Studio shell](docs/architecture/studio-shell.md),
+[API contracts](docs/api/studio.md), and [shell validation](docs/development/studio-shell-report.md) and
+[C1 search validation](docs/development/global-search-c1-report.md).
+Apply additive migrations through `0032_global_search` only to an approved target before starting
 the updated API; this task does not authorize shared-environment rollout.

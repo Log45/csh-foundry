@@ -126,8 +126,8 @@ it("reorders favorites with named keyboard-operable controls and persists collap
     <StudioSidebar studio={studio} tab="home" launch={vi.fn()} go={vi.fn()} />,
   );
   expect(
-    screen.getByText("Search · coming later").getAttribute("aria-disabled"),
-  ).toBe("true");
+    screen.getByRole("button", { name: "Search" }).getAttribute("disabled"),
+  ).toBe(null);
   fireEvent.click(screen.getByRole("button", { name: "Move Projects up" }));
   expect(studio.reorder).toHaveBeenCalledWith([
     { kind: "app", id: "projects", name: "Projects" },

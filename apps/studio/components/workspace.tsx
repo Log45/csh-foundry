@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import { Quicksearch, Search } from "@/features/studio/search";
 import {
   StudioContext,
   useStudio,
@@ -79,6 +80,7 @@ export function Workspace() {
         [
           "home",
           "applications",
+          "search",
           "settings",
           "files",
           "projects",
@@ -397,6 +399,13 @@ export function Workspace() {
   return (
     <StudioContext.Provider value={studio}>
       <div className="shell">
+        <Quicksearch
+          key={projectScope + ":" + tab}
+          api={api}
+          scope={projectScope}
+          ontology={id}
+          navigate={navigateTarget}
+        />
         <a className="skip" href="#main">
           Skip to workspace
         </a>
@@ -574,6 +583,15 @@ export function Workspace() {
                 </p>
               )}
             </Task>
+          )}
+          {session.tenant && tab === "search" && (
+            <Search
+              key={projectScope}
+              api={api}
+              scope={projectScope}
+              ontology={id}
+              navigate={navigateTarget}
+            />
           )}
           {session.tenant && tab === "home" && (
             <Home

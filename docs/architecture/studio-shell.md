@@ -4,11 +4,11 @@ Studio's shared shell provides Home, a compact customizable sidebar, an Applicat
 User settings. See [ADR 0055](../decisions/0055-studio-shell-personalization.md) and the
 [validation report](../development/studio-shell-report.md).
 
-The shell always offers Home, Files, Applications, clearly deferred Search, and User settings.
+The shell always offers Home, Files, Applications, global Search, and User settings.
 Recent apps default to four. Pin apps in Applications and resources in Files; use named Up/Down
 buttons to order favorites and section buttons to collapse them. Settings controls theme, landing,
 recent-app count and history. Favorites and preferences are private to the signed-in user within
-each tenant. No ontology selection is needed for these four surfaces.
+each tenant. No ontology selection is needed for these five surfaces.
 
 The complete built-in inventory is server registered. Resource-oriented entries open existing
 Files filters rather than pretending to be new workspace implementations. Custom application
@@ -26,3 +26,10 @@ Modules: `ontology_platform/studio` owns registration and personalization; `feat
 shell views and client state; Files retains resource rendering; existing domain services own all
 business mutations. Migration 0031 adds one private table. No storage service or operational/RDF
 schema changes are involved.
+
+C1 enables the sidebar Search button and global Cmd+J/Ctrl+J modal. The full `workspace=search`
+view requires no ontology; `search_*` URL parameters preserve query, type, Project/folder,
+creator, updated-time and pagination across reload/history. Search results use current governed
+services and existing validated launch contracts. See [ADR 0056](../decisions/0056-global-search.md)
+for authorization, indexing, identity, lifecycle and performance limits. Migration 0032 adds only
+one canonical resource GIN expression index; there is no search projection or query-history store.

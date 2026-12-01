@@ -1,0 +1,13 @@
+
+> test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/log/Documents/code/csh-foundry
+
+
+ Test Files  3 passed (3)
+      Tests  64 passed (64)
+   Start at  11:23:01
+   Duration  5.22s (tests 66%, environment 21%, transform 8%, import 4%)
+

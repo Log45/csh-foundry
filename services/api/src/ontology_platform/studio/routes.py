@@ -1,7 +1,7 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 
 from ontology_platform.projects.browse import entry
 from ontology_platform.projects.contracts import FileEntry
@@ -13,6 +13,14 @@ from ontology_platform.studio.contracts import (
     StudioLaunch,
     StudioOpen,
     StudioState,
+)
+from ontology_platform.studio.search import (
+    SearchOpen,
+    SearchPage,
+    SearchQuery,
+    SearchTarget,
+    open_result,
+    search,
 )
 from ontology_platform.studio.service import StudioService
 
@@ -62,3 +70,13 @@ def resource(resource_id: UUID, actor: Actor, svc: Service) -> FileEntry:
     with svc.scope(actor) as s:
         row = svc.resource(s, actor, resource_id)
         return entry(svc, s, actor, "resource", row.id, row.project_id)
+
+
+@router.get("/search", response_model=SearchPage)
+def search_items(actor: Actor, svc: Service, query: Annotated[SearchQuery, Query()]) -> SearchPage:
+    return search(svc, actor, query)
+
+
+@router.post("/search/open", response_model=SearchTarget)
+def search_open(body: SearchOpen, actor: Actor, svc: Service) -> SearchTarget:
+    return open_result(svc, actor, body)

@@ -1,4 +1,4 @@
-# Studio A/B API
+# Studio API: shell and global search
 
 All routes are under `/api/v1/studio`. Personalization and launching require a direct authenticated
 user with `tenant:read` and use the current principal and tenant, never a client-supplied owner.
@@ -32,3 +32,34 @@ Inaccessible favorites and recents are omitted rather than returning stale metad
 resolved with Files' existing owner-path suppression. Reorder must include accessible favorites
 exactly once; stale/conflicting edits require reload and explicit retry. No custom redirect targets
 are accepted. See actual exported OpenAPI for complete request/response fields and SDK types.
+
+## Global search C1
+
+`GET /api/v1/studio/search` accepts `q` (0–200 characters), `mode=quick|full`,
+`kind=all|app|project|folder|resource`, an allowlisted `resource_type`, optional `project_id`,
+`folder_id` (requires Project), `creator` (principal ID), `updated_after` (timezone-aware ISO time),
+`limit` and `offset`. Quick mode requires explicit `limit<=12` and offset zero; full mode defaults
+to 25, maximum 50 and offset 10000. Full mode searches name/description lexemes; quick mode matches
+literal title substrings. Empty input returns bounded authorized suggestions. Metadata filters
+exclude built-in catalog entries, which have no creator/location/timestamp. Folder timestamps and
+creator filters use actual canonical folder metadata. No tags, contents, counts or facets exist.
+
+`SearchPage` returns `results`, `has_more` and nullable `next_offset`. Each result has typed `kind`,
+`id`, optional `project_id`, current `name`, `description`, `resource_type`, `published`, actual
+`updated_at` where present, and optional authorized Files `file` metadata/location. Published custom
+applications retain `resource` identity and appear in Apps; drafts appear only as resource results.
+`has_more=true,next_offset=null` indicates the bounded offset ceiling. Stable ties use normalized
+name/kind/ID/Project. Concurrent mutations or preference changes may reorder later pages.
+
+`POST /api/v1/studio/search/open` accepts typed `kind`, `id`, `project_id` (required for folder),
+optional `mode=view|edit|run` and `ontology_id`. It returns a server-validated `target`, with no
+arbitrary URL input. App/resource opens reuse `/studio/open`; location opens revalidate Project
+membership and folder ancestry. Locations support View only. Existing immutable publication and
+View/Edit authority apply; failed launch metadata is not echoed.
+
+Both routes require a direct user session and tenant:read; resource/Project candidates require
+project:read and existing schema/resource authority. Job, delegated, service and tenant-share
+sessions are forbidden. Existing same-tenant resource shares are included with owner-path
+suppression; incoming cross-tenant shares are not traversed. Responses are no-store. Reads do not
+record usage or initialize personalization. SDK methods are `client.studio.search` and
+`client.studio.searchOpen`, with generated React hooks. See [ADR 0056](../decisions/0056-global-search.md).

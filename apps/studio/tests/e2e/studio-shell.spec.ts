@@ -35,10 +35,9 @@ test("Studio Home, app library, favorites, persisted settings and navigation his
   await expect(
     page.getByRole("heading", { name: "Home", exact: true }),
   ).toBeVisible();
-  await expect(nav.getByText("Search · coming later")).toHaveAttribute(
-    "aria-disabled",
-    "true",
-  );
+  await expect(
+    nav.getByRole("button", { name: "Search", exact: true }),
+  ).toBeEnabled();
   await nav.getByRole("button", { name: "Applications", exact: true }).focus();
   await page.keyboard.press("Enter");
   const library = page.getByRole("region", {
