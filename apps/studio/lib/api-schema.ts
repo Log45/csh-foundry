@@ -515,6 +515,109 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/studio/personalization": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get */
+        get: operations["get_api_v1_studio_personalization_get"];
+        /** Save */
+        put: operations["save_api_v1_studio_personalization_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/favorites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Favorite */
+        put: operations["favorite_api_v1_studio_favorites_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/favorites/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder */
+        put: operations["reorder_api_v1_studio_favorites_order_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/recent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Clear */
+        delete: operations["clear_api_v1_studio_recent_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Open Item */
+        post: operations["open_item_api_v1_studio_open_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/resources/{resource_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resource */
+        get: operations["resource_api_v1_studio_resources__resource_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{project_id}/applications": {
         parameters: {
             query?: never;
@@ -3471,6 +3574,38 @@ export interface components {
         AnyOf: {
             /** Or */
             or: (components["schemas"]["Predicate"] | components["schemas"]["All"] | components["schemas"]["AnyOf"] | components["schemas"]["Negation"])[];
+        };
+        /** AppRegistration */
+        AppRegistration: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Icon */
+            icon: string;
+            /** Category */
+            category: string;
+            /** Launch Target */
+            launch_target: string;
+            /**
+             * Required Context
+             * @default tenant
+             * @enum {string}
+             */
+            required_context?: "tenant" | "ontology" | "active_ontology";
+            /** Permission */
+            permission: string;
+            /**
+             * Available
+             * @default true
+             */
+            available?: boolean;
+            /** Unavailable Reason */
+            unavailable_reason?: string | null;
+            /** Resource Type */
+            resource_type?: string | null;
         };
         /** ApplicationActionBinding */
         "ApplicationActionBinding-Input": {
@@ -7082,6 +7217,13 @@ export interface components {
             source: components["schemas"]["Endpoint"];
             target: components["schemas"]["Endpoint"];
         };
+        /** ReorderStudioFavorites */
+        ReorderStudioFavorites: {
+            /** Expected Revision */
+            expected_revision: number;
+            /** Favorites */
+            favorites: components["schemas"]["StudioIdentity"][];
+        };
         /** Resolution */
         Resolution: {
             /** Conflict */
@@ -7323,6 +7465,12 @@ export interface components {
             /** Expected Revision */
             expected_revision: number;
             graph: components["schemas"]["Graph-Input"];
+        };
+        /** SaveStudioPreferences */
+        SaveStudioPreferences: {
+            /** Expected Revision */
+            expected_revision: number;
+            preferences: components["schemas"]["StudioPreferences"];
         };
         /** ScheduleView */
         ScheduleView: {
@@ -7601,6 +7749,102 @@ export interface components {
              * @default false
              */
             descending?: boolean;
+        };
+        /** StudioFavoriteChange */
+        StudioFavoriteChange: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "app" | "resource";
+            /** Id */
+            id: string;
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** StudioIdentity */
+        StudioIdentity: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "app" | "resource";
+            /** Id */
+            id: string;
+        };
+        /** StudioItem */
+        StudioItem: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "app" | "resource";
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            resource?: components["schemas"]["ResourceView"] | null;
+            /** Path */
+            path?: string | null;
+        };
+        /** StudioLaunch */
+        StudioLaunch: {
+            /** Target */
+            target: string;
+            item: components["schemas"]["StudioItem"];
+        };
+        /** StudioOpen */
+        StudioOpen: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "app" | "resource";
+            /** Id */
+            id: string;
+            /**
+             * Mode
+             * @default view
+             * @enum {string}
+             */
+            mode?: "view" | "edit" | "run";
+            /** Ontology Id */
+            ontology_id?: string | null;
+        };
+        /** StudioPreferences */
+        StudioPreferences: {
+            /** Theme */
+            theme?: ("light" | "dark") | null;
+            /**
+             * Landing
+             * @default home
+             * @enum {string}
+             */
+            landing?: "home" | "files" | "applications" | "settings" | "manager";
+            /**
+             * Recent App Count
+             * @default 4
+             */
+            recent_app_count?: number;
+            /**
+             * History Enabled
+             * @default true
+             */
+            history_enabled?: boolean;
+            /** Collapsed */
+            collapsed?: ("recent" | "apps" | "resources")[];
+        };
+        /** StudioState */
+        StudioState: {
+            /** Revision */
+            revision: number;
+            preferences: components["schemas"]["StudioPreferences"];
+            /** Favorites */
+            favorites: components["schemas"]["StudioItem"][];
+            /** Recent */
+            recent: components["schemas"]["StudioItem"][];
+            /** Apps */
+            apps: components["schemas"]["AppRegistration"][];
         };
         /** TenantRequest */
         TenantRequest: {
@@ -9664,6 +9908,209 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BrowsePage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_api_v1_studio_personalization_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioState"];
+                };
+            };
+        };
+    };
+    save_api_v1_studio_personalization_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveStudioPreferences"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    favorite_api_v1_studio_favorites_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudioFavoriteChange"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reorder_api_v1_studio_favorites_order_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderStudioFavorites"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    clear_api_v1_studio_recent_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioState"];
+                };
+            };
+        };
+    };
+    open_item_api_v1_studio_open_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudioOpen"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudioLaunch"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resource_api_v1_studio_resources__resource_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resource_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileEntry"];
                 };
             };
             /** @description Validation Error */

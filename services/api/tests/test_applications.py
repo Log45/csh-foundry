@@ -9,6 +9,7 @@ from ontology_platform.actions.contracts import ExecuteRequest
 from ontology_platform.applications.contracts import Document, Publish, RuntimeQuery, Save, validate
 from ontology_platform.applications.service import ApplicationService
 from ontology_platform.artifacts.contracts import CreateArtifact
+from ontology_platform.db.governance import SCHEMA_REVISION
 from ontology_platform.db.models import ApplicationVersion
 from ontology_platform.errors import ApplicationError
 from ontology_platform.projects.contracts import CreateProject, CreateResource, UpdateResource
@@ -190,7 +191,7 @@ def test_fresh_migration_and_drift(database):
 
     engine, _, _ = database
     with engine.begin() as c:
-        assert c.scalar(text("select version_num from alembic_version")) == "0030_directory_shares"
+        assert c.scalar(text("select version_num from alembic_version")) == SCHEMA_REVISION
         config = Config(str(ROOT / "alembic.ini"))
         config.attributes["connection"] = c
         command.check(config)

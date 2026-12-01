@@ -6,6 +6,7 @@ from uuid import uuid4
 import pytest
 from ontology_platform.artifacts.contracts import CreateArtifact
 from ontology_platform.contracts import ObjectPatch
+from ontology_platform.db.governance import SCHEMA_REVISION
 from ontology_platform.db.models import MappingDefinition, MaterializationRecord
 from ontology_platform.errors import ApplicationError
 from ontology_platform.execution.worker import ExecutionWorker
@@ -485,10 +486,7 @@ def test_upgrade_from_phase14_preserves_definitions(historical_database, store):
     with engine.begin() as connection:
         config.attributes["connection"] = connection
         command.check(config)
-        assert (
-            connection.scalar(text("SELECT version_num FROM alembic_version"))
-            == "0030_directory_shares"
-        )
+        assert connection.scalar(text("SELECT version_num FROM alembic_version")) == SCHEMA_REVISION
     assert pipelines.definitions(w.actor, pipe.id)[0].id == definition.id
     assert datasets.dataset_metadata(w.actor, source.id, version.id).checksum == version.checksum
 

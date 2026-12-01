@@ -1,3 +1,4 @@
+import { openApp } from "./login";
 import { expect, test, type Page } from "@playwright/test";
 import { startSignIn } from "./login";
 
@@ -21,7 +22,7 @@ test("claims a directory invitation after OIDC and workspace naming", async ({
   await expect(
     sender.getByRole("heading", { name: "manufacturing", exact: true }),
   ).toBeVisible();
-  await sender.getByRole("button", { name: "Sharing", exact: true }).click();
+  await openApp(sender, "Sharing");
   await sender.getByRole("button", { name: "Shared by me" }).click();
   await sender.getByLabel("Resource", { exact: true }).selectOption("ontology");
   await sender.getByLabel("Search ontology", { exact: true }).fill("manuf");

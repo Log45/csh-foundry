@@ -2314,3 +2314,18 @@ class JobExecutionGrant(Base):
         UniqueConstraint("tenant_id", "ontology_id", "semantic_id", name="uq_grant_semantic"),
         UniqueConstraint("tenant_id", "execution_id", name="uq_grant_execution"),
     )
+
+
+class StudioPersonalization(Base):
+    __tablename__ = "studio_personalization"
+    tenant_id: Mapped[UUID] = mapped_column(ForeignKey("tenants.id"), primary_key=True)
+    principal_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    revision: Mapped[int] = mapped_column(default=0)
+    preferences: Mapped[dict[str, JsonValue]] = mapped_column(JSONB, default=dict)
+    favorites: Mapped[list[JsonValue]] = mapped_column(JSONB, default=list)
+    recent: Mapped[list[JsonValue]] = mapped_column(JSONB, default=list)
+    __table_args__ = (
+        CheckConstraint("revision >= 0", name="ck_studio_revision"),
+        CheckConstraint("jsonb_array_length(favorites) <= 100", name="ck_studio_favorites"),
+        CheckConstraint("jsonb_array_length(recent) <= 50", name="ck_studio_recent"),
+    )

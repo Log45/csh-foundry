@@ -1,0 +1,19 @@
+
+> @foundry/studio@0.8.0 test:e2e
+> playwright test studio-shell.spec.ts files.spec.ts theme.spec.ts application-security.spec.ts
+
+
+Running 8 tests using 1 worker
+
+(node:89060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/application-security.spec.ts:25:1 › another signed-in principal cannot borrow application, object or action authority (2.1s)
+  ✓  2 tests/e2e/files.spec.ts:32:1 › Files manufacturing navigation, history, details, actions and responsive layout (2.5s)
+  ✓  3 tests/e2e/files.spec.ts:165:1 › Files creation, governed share, lazy move, conflicts and archive (2.2s)
+  ✓  4 tests/e2e/studio-shell.spec.ts:27:1 › Studio Home, app library, favorites, persisted settings and navigation history (2.4s)
+  ✓  5 tests/e2e/studio-shell.spec.ts:145:1 › resource favorites survive move/rename, reopen by ID, and hide archived metadata (1.9s)
+  ✓  6 tests/e2e/studio-shell.spec.ts:222:1 › revocation removes favorite metadata and logout clears navigation (1.8s)
+  ✓  7 tests/e2e/theme.spec.ts:4:1 › top toggle persists a shared Studio and Files palette (1.5s)
+  ✓  8 tests/e2e/theme.spec.ts:134:1 › theme is available before sign-in and ignores invalid preference cookies (313ms)
+
+  8 passed (15.4s)

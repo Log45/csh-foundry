@@ -3337,6 +3337,288 @@
         }
       }
     },
+    "/api/v1/studio/personalization": {
+      "get": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "Get",
+        "operationId": "get_api_v1_studio_personalization_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudioState"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "Save",
+        "operationId": "save_api_v1_studio_personalization_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveStudioPreferences"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudioState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/studio/favorites": {
+      "put": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "Favorite",
+        "operationId": "favorite_api_v1_studio_favorites_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudioFavoriteChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudioState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/studio/favorites/order": {
+      "put": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "Reorder",
+        "operationId": "reorder_api_v1_studio_favorites_order_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderStudioFavorites"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudioState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/studio/recent": {
+      "delete": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "Clear",
+        "operationId": "clear_api_v1_studio_recent_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudioState"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/studio/open": {
+      "post": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "Open Item",
+        "operationId": "open_item_api_v1_studio_open_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudioOpen"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudioLaunch"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/studio/resources/{resource_id}": {
+      "get": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "Resource",
+        "operationId": "resource_api_v1_studio_resources__resource_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resource_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resource Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileEntry"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/projects/{project_id}/applications": {
       "post": {
         "tags": [
@@ -15455,6 +15737,87 @@
         ],
         "title": "AnyOf"
       },
+      "AppRegistration": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "launch_target": {
+            "type": "string",
+            "title": "Launch Target"
+          },
+          "required_context": {
+            "type": "string",
+            "enum": [
+              "tenant",
+              "ontology",
+              "active_ontology"
+            ],
+            "title": "Required Context",
+            "default": "tenant"
+          },
+          "permission": {
+            "type": "string",
+            "title": "Permission"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available",
+            "default": true
+          },
+          "unavailable_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable Reason"
+          },
+          "resource_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "icon",
+          "category",
+          "launch_target",
+          "permission"
+        ],
+        "title": "AppRegistration"
+      },
       "ApplicationActionBinding-Input": {
         "properties": {
           "id": {
@@ -25068,6 +25431,30 @@
         ],
         "title": "RelationshipMapping"
       },
+      "ReorderStudioFavorites": {
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Expected Revision"
+          },
+          "favorites": {
+            "items": {
+              "$ref": "#/components/schemas/StudioIdentity"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Favorites"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_revision",
+          "favorites"
+        ],
+        "title": "ReorderStudioFavorites"
+      },
       "Resolution": {
         "properties": {
           "conflict": {
@@ -25684,6 +26071,25 @@
           "graph"
         ],
         "title": "SaveDraft"
+      },
+      "SaveStudioPreferences": {
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Expected Revision"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/StudioPreferences"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_revision",
+          "preferences"
+        ],
+        "title": "SaveStudioPreferences"
       },
       "ScheduleView": {
         "properties": {
@@ -26442,6 +26848,278 @@
           "op"
         ],
         "title": "Step"
+      },
+      "StudioFavoriteChange": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "app",
+              "resource"
+            ],
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "enabled"
+        ],
+        "title": "StudioFavoriteChange"
+      },
+      "StudioIdentity": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "app",
+              "resource"
+            ],
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "StudioIdentity"
+      },
+      "StudioItem": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "app",
+              "resource"
+            ],
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "resource": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name"
+        ],
+        "title": "StudioItem"
+      },
+      "StudioLaunch": {
+        "properties": {
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "item": {
+            "$ref": "#/components/schemas/StudioItem"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "target",
+          "item"
+        ],
+        "title": "StudioLaunch"
+      },
+      "StudioOpen": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "app",
+              "resource"
+            ],
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "view",
+              "edit",
+              "run"
+            ],
+            "title": "Mode",
+            "default": "view"
+          },
+          "ontology_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ontology Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "StudioOpen"
+      },
+      "StudioPreferences": {
+        "properties": {
+          "theme": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "light",
+                  "dark"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theme"
+          },
+          "landing": {
+            "type": "string",
+            "enum": [
+              "home",
+              "files",
+              "applications",
+              "settings",
+              "manager"
+            ],
+            "title": "Landing",
+            "default": "home"
+          },
+          "recent_app_count": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Recent App Count",
+            "default": 4
+          },
+          "history_enabled": {
+            "type": "boolean",
+            "title": "History Enabled",
+            "default": true
+          },
+          "collapsed": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "recent",
+                "apps",
+                "resources"
+              ]
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Collapsed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "StudioPreferences"
+      },
+      "StudioState": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/StudioPreferences"
+          },
+          "favorites": {
+            "items": {
+              "$ref": "#/components/schemas/StudioItem"
+            },
+            "type": "array",
+            "title": "Favorites"
+          },
+          "recent": {
+            "items": {
+              "$ref": "#/components/schemas/StudioItem"
+            },
+            "type": "array",
+            "title": "Recent"
+          },
+          "apps": {
+            "items": {
+              "$ref": "#/components/schemas/AppRegistration"
+            },
+            "type": "array",
+            "title": "Apps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision",
+          "preferences",
+          "favorites",
+          "recent",
+          "apps"
+        ],
+        "title": "StudioState"
       },
       "TenantRequest": {
         "properties": {

@@ -13,6 +13,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 from ontology_platform.config import Settings
+from ontology_platform.db.governance import SCHEMA_REVISION
 from ontology_platform.db.models import JobExecutionGrant
 from ontology_platform.db.session import require_runtime_role
 from ontology_platform.errors import ApplicationError
@@ -90,7 +91,7 @@ def test_same_owner_migrates_current_head_and_owner_opt_in_is_required(owner_env
     shared, settings, _ = owner_environment
     w, _, _, _, _, _, _, _ = shared
     with w.sessions() as s:
-        assert s.scalar(text("SELECT version_num FROM alembic_version")) == "0030_directory_shares"
+        assert s.scalar(text("SELECT version_num FROM alembic_version")) == SCHEMA_REVISION
         assert s.scalar(
             text(
                 "SELECT c.relowner = (SELECT oid FROM pg_roles WHERE rolname=current_user) "

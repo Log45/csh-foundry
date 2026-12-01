@@ -17,10 +17,35 @@ export function ThemeToggle({ initialTheme }: { initialTheme?: Theme }) {
     return () => preference.removeEventListener("change", sync);
   }, [explicit]);
 
+  useEffect(() => {
+    const apply = (event: Event) => {
+      const value = (event as CustomEvent).detail as Theme | null;
+      const cookie = document.cookie
+        .split("; ")
+        .find((x) => x.startsWith("foundry-theme="))
+        ?.split("=")[1];
+      const fallback = cookie === "light" || cookie === "dark" ? cookie : null;
+      const next =
+        value ??
+        fallback ??
+        (window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light");
+      setTheme(next);
+      setExplicit(!!value || !!fallback);
+      document.documentElement.dataset.theme = next;
+    };
+    window.addEventListener("studio-theme", apply);
+    return () => window.removeEventListener("studio-theme", apply);
+  }, []);
+
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
     setExplicit(true);
+    window.dispatchEvent(
+      new CustomEvent("studio-theme-change", { detail: next }),
+    );
     document.documentElement.dataset.theme = next;
     // This public display preference is separate from authentication/session state.
     try {

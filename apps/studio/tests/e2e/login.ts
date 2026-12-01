@@ -44,3 +44,15 @@ export async function login(page: Page, subject = "operator") {
     page.getByRole("heading", { name: "manufacturing", exact: true }),
   ).toBeVisible();
 }
+
+/** Launch from the shared catalog; the compact sidebar no longer lists every app. */
+export async function openApp(page: Page, name: string) {
+  await page
+    .getByRole("navigation", { name: "Workspaces" })
+    .getByRole("button", { name: "Applications", exact: true })
+    .click();
+  await page
+    .getByRole("region", { name: "Applications", exact: true })
+    .getByRole("button", { name: `Launch ${name}`, exact: true })
+    .click();
+}

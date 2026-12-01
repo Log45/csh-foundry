@@ -247,3 +247,21 @@ it("restores a copied folder and editor link without first reading all files", a
     true,
   );
 });
+
+it("reopens a stable resource ID outside the current listing page", async () => {
+  window.history.replaceState(
+    null,
+    "",
+    `/?workspace=files&files_opened=${entry.id}`,
+  );
+  const api = vi
+    .fn()
+    .mockImplementation(async (path: string) =>
+      path.startsWith("/api/v1/studio/resources/")
+        ? entry
+        : { ...page, entries: [] },
+    );
+  render(mount(api));
+  expect(await screen.findByText("Dataset editor mounted")).toBeTruthy();
+  expect(api).toHaveBeenCalledWith(`/api/v1/studio/resources/${entry.id}`);
+});

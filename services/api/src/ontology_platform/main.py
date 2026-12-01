@@ -52,6 +52,7 @@ from ontology_platform.security.routes import sharing as sharing_router
 from ontology_platform.security.service import PlatformAuthorizer
 from ontology_platform.security.sharing import describe_share_header
 from ontology_platform.semantic.routes import router as semantic_router
+from ontology_platform.studio.routes import router as studio_router
 
 
 class Health(BaseModel):
@@ -111,6 +112,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.include_router(router)
     app.include_router(project_router)
+    app.include_router(studio_router)
     app.include_router(application_router)
     app.add_middleware(
         ActionPayloadLimit,

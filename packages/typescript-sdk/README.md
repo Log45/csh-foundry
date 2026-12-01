@@ -123,3 +123,7 @@ ExecutionJobView results through generated OpenAPI contracts. Supply exact defin
 omit output_dataset_id for v2. Use execution.get and datasets.lineage as before; each committed output
 is individually authorized. Pipeline request envelopes permit 512 KiB, independently bounded by the
 server's 256 KiB semantic graph budget. See docs/development/pipeline-dag-execution.md in the repository.
+
+Studio A/B exposes `client.studio.get/save/favorite/reorder/clearRecent/open` using generated
+contracts. Preferences and stable-ID favorites are private to the current user and tenant;
+launching always rechecks authority. See [Studio API](../../docs/api/studio.md).

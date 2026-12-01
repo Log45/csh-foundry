@@ -1,3 +1,4 @@
+import { openApp } from "./login";
 import { test, expect } from "@playwright/test";
 import { login } from "./login";
 
@@ -7,7 +8,7 @@ test("visual DAG branches converge and two outputs commit together", async ({
 }) => {
   expect(process.env.FOUNDRY_ARTIFACT_BACKEND).toBe("s3");
   await login(page);
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await openApp(page, "Projects");
   const project = `DAG ${Date.now()}`;
   await page.getByLabel("New Project name").fill(project);
   await page
@@ -226,9 +227,7 @@ test("visual DAG branches converge and two outputs commit together", async ({
       exact: true,
     }),
   ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Lineage & observability", exact: true })
-    .click();
+  await openApp(page, "Lineage & observability");
   const observations = page.getByRole("region", {
     name: "Lineage and observability",
   });

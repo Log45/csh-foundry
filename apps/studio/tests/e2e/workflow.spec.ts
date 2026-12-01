@@ -1,3 +1,4 @@
+import { openApp } from "./login";
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
 import { login } from "./login";
@@ -46,6 +47,7 @@ test("verified browser reference workflow", async ({
   });
   page.on("dialog", (dialog) => dialog.accept());
   await login(page);
+  await openApp(page, "Ontology Manager");
   const cookies = await context.cookies();
   expect(cookies.find((c) => c.name === "foundry-session")?.httpOnly).toBe(
     true,
@@ -71,7 +73,7 @@ test("verified browser reference workflow", async ({
     }),
     contentType: "application/json",
   });
-  await page.getByRole("button", { name: "Ingestion", exact: true }).click();
+  await openApp(page, "Ingestion");
   const schema = JSON.parse(
     fs.readFileSync(
       new URL("ontologies/examples/manufacturing.json", root),
@@ -140,7 +142,7 @@ test("verified browser reference workflow", async ({
     await expect(runs.locator(".result")).toContainText("COMPLETED");
   }).toPass({ timeout: 40000 });
   await expect(runs.locator(".result")).toContainText('"created": 63');
-  await page.getByRole("button", { name: "Objects & Object Sets" }).click();
+  await openApp(page, "Objects & Object Sets");
   await page.getByLabel("Object type", { exact: true }).selectOption("Machine");
   await page.getByRole("button", { name: "Run query", exact: true }).click();
   await expect(
@@ -160,7 +162,7 @@ test("verified browser reference workflow", async ({
   await expect(page.getByRole("table")).toHaveAccessibleName(
     "Authorized Factory objects",
   );
-  await page.getByRole("button", { name: "Actions", exact: true }).click();
+  await openApp(page, "Actions");
   await page
     .getByLabel("Action", { exact: true })
     .selectOption("UpdateMachineStatus");
@@ -171,9 +173,7 @@ test("verified browser reference workflow", async ({
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Execute action" }).click();
   await expect(page.locator(".result").last()).toContainText("execution_id");
-  await page
-    .getByRole("button", { name: "Semantic results", exact: true })
-    .click();
+  await openApp(page, "Semantic results");
   const compiled = await operation(page, "Compile ontology and shapes");
   const asserted = await operation(page, "Export operational RDF", {
     schema_version: "1.0.0",
@@ -217,6 +217,7 @@ test("CSRF and unauthenticated proxy requests fail closed", async ({
   });
   expect(unauth.status()).toBe(401);
   await login(page);
+  await openApp(page, "Ontology Manager");
   const csrf = await page.request.post("/bff", {
     headers: { origin: process.env.STUDIO_ORIGIN || "http://127.0.0.1:3000" },
     data: { path: "/api/v1/ontologies", method: "GET" },
@@ -229,6 +230,7 @@ test("native authoring, OWL diagnostics, tenant isolation and session loss", asy
 }) => {
   page.on("dialog", (d) => d.accept());
   await login(page);
+  await openApp(page, "Ontology Manager");
   const create = page
     .locator("details.panel")
     .filter({ has: page.locator("summary", { hasText: "Create ontology" }) });
@@ -312,6 +314,7 @@ test("schema branching, resolved merge and private SDK download", async ({
 }) => {
   page.on("dialog", (d) => d.accept());
   await login(page);
+  await openApp(page, "Ontology Manager");
   const development = page
     .getByRole("heading", { name: "Schema branches and SDKs" })
     .locator("..");
@@ -412,6 +415,7 @@ if (process.env.STUDIO_E2E_REPLICA_PORT) {
     page,
   }) => {
     await login(page);
+    await openApp(page, "Ontology Manager");
     const secondary = "http://127.0.0.1:" + process.env.STUDIO_E2E_REPLICA_PORT;
     const before = await page.request.get(secondary + "/auth/session");
     expect(before.status()).toBe(200);
@@ -475,7 +479,8 @@ test("Project workspace navigates folders and governed canonical references", as
   page,
 }) => {
   await login(page);
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await openApp(page, "Ontology Manager");
+  await openApp(page, "Projects");
   const name = `E2E Project ${Date.now()}`;
   await page.getByLabel("New Project name").fill(name);
   await page
@@ -518,7 +523,7 @@ test("Project workspace navigates folders and governed canonical references", as
   await expect(
     page.getByRole("button", { name: "Validate compatibility" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await openApp(page, "Projects");
   await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   await page.getByText("Manage Project", { exact: true }).click();
   await page
@@ -540,7 +545,8 @@ test("Project artifacts upload immutable versions and download exact bytes", asy
     "NOT RUN: run scripts/validate_phase12.py --browser",
   );
   await login(page);
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await openApp(page, "Ontology Manager");
+  await openApp(page, "Projects");
   const name = `Artifact Project ${Date.now()}`;
   await page.getByLabel("New Project name").fill(name);
   await page
@@ -600,7 +606,8 @@ test("Project dataset uploads, discovers schema and previews historical versions
     "NOT RUN: use scripts/validate_phase13.py --browser",
   );
   await login(page);
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await openApp(page, "Ontology Manager");
+  await openApp(page, "Projects");
   const name = `Dataset Project ${Date.now()}`;
   await page.getByLabel("New Project name").fill(name);
   await page
@@ -671,7 +678,8 @@ test("governed pipeline publishes immutable output and real lineage", async ({
     "NOT RUN: requires isolated MinIO runner",
   );
   await login(page);
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await openApp(page, "Ontology Manager");
+  await openApp(page, "Projects");
   const name = `Pipeline Project ${Date.now()}`;
   await page.getByLabel("New Project name").fill(name);
   await page
@@ -792,7 +800,8 @@ test("governed mapping validates materializes and records source provenance", as
 }) => {
   expect(process.env.FOUNDRY_ARTIFACT_BACKEND).toBe("s3");
   await login(page);
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await openApp(page, "Ontology Manager");
+  await openApp(page, "Projects");
   const name = `Mapping Project ${Date.now()}`;
   await page.getByLabel("New Project name").fill(name);
   await page

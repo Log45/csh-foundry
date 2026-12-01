@@ -3782,3 +3782,14 @@ The user authorizes a light/dark toggle at the top of Studio and a Files browser
 uses the selected Studio palette. Persist only the browser display preference; preserve
 existing session/security and Files behavior. No API or database migration is required.
 See `docs/development/studio-theme-report.md` for executed validation and limitations.
+
+
+## Approved scoped task — Studio shell releases A and B (2026-12-01)
+
+The explicit user request authorizes the shared Studio shell, typed built-in app inventory,
+Applications library, Home, customizable sidebar, PostgreSQL personalization, Settings,
+additive migrations, SDK contracts, tests and documentation. Existing Files URLs, runtime,
+session and governance boundaries must remain compatible. Only releases A and B are
+authorized; global search C1 and later releases remain deferred. No deployment, shared
+database mutation, identity-provider administration or production certification is authorized.
+See ADR 0055 and docs/development/studio-shell-report.md for decisions and executed evidence.

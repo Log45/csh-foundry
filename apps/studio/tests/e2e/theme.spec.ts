@@ -8,6 +8,32 @@ test("top toggle persists a shared Studio and Files palette", async ({
   page.on("pageerror", (error) => errors.push(error.message));
   await page.emulateMedia({ colorScheme: "light" });
   await login(page);
+  // Explicitly set the initial tenant preference; other browser tests share this user.
+  await page.evaluate(async () => {
+    const session = await (await fetch("/auth/session")).json();
+    const send = async (path: string, method = "GET", body?: unknown) => {
+      const response = await fetch("/bff", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-csrf-token": session.csrf,
+        },
+        body: JSON.stringify({
+          path,
+          method,
+          body,
+          expected_tenant: session.tenant,
+        }),
+      });
+      if (!response.ok) throw new Error("Theme preference setup failed");
+      return response.json();
+    };
+    const state = await send("/api/v1/studio/personalization");
+    await send("/api/v1/studio/personalization", "PUT", {
+      expected_revision: state.revision,
+      preferences: { ...state.preferences, theme: "light" },
+    });
+  });
   const project = await page.evaluate(async () => {
     const session = await (await fetch("/auth/session")).json();
     async function create(path: string, body: unknown) {

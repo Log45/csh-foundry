@@ -177,7 +177,17 @@ function PublishedLoader({
         { path: { application_id: application, version_id: version } },
         { signal: cancel.signal },
       )
-      .then((v) => setDocument(v.document))
+      .then((v) => {
+        if (cancel.signal.aborted) return;
+        setDocument(v.document);
+        // A successful explicit runtime open participates in Studio history.
+        void client.studio
+          .open(
+            { body: { kind: "resource", id: application, mode: "view" } },
+            { signal: cancel.signal },
+          )
+          .catch(() => {});
+      })
       .catch(() => {
         if (!cancel.signal.aborted)
           setError("Application unavailable or dependencies changed.");

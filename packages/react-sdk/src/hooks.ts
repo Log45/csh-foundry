@@ -636,6 +636,47 @@ export function usePipelinesVisualize(
     options,
   );
 }
+export function useStudioGet(
+  input: EndpointInput["studio.get"],
+  options?: QueryOptions,
+) {
+  return useFoundryQuery(
+    "studio.get",
+    input,
+    (c, signal) => c.studio.get(input, { signal }),
+    options,
+  );
+}
+export function useStudioSave() {
+  return useFoundryMutation<
+    EndpointInput["studio.save"],
+    EndpointOutput["studio.save"]
+  >((c, input) => c.studio.save(input));
+}
+export function useStudioFavorite() {
+  return useFoundryMutation<
+    EndpointInput["studio.favorite"],
+    EndpointOutput["studio.favorite"]
+  >((c, input) => c.studio.favorite(input));
+}
+export function useStudioReorder() {
+  return useFoundryMutation<
+    EndpointInput["studio.reorder"],
+    EndpointOutput["studio.reorder"]
+  >((c, input) => c.studio.reorder(input));
+}
+export function useStudioClearRecent() {
+  return useFoundryMutation<
+    EndpointInput["studio.clearRecent"],
+    EndpointOutput["studio.clearRecent"]
+  >((c, input) => c.studio.clearRecent(input));
+}
+export function useStudioOpen() {
+  return useFoundryMutation<
+    EndpointInput["studio.open"],
+    EndpointOutput["studio.open"]
+  >((c, input) => c.studio.open(input));
+}
 export function useApplicationsCreate() {
   return useFoundryMutation<
     EndpointInput["applications.create"],

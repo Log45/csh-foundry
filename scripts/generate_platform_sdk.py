@@ -82,6 +82,14 @@ manifest = {
         ("linkSources", "get", "/ontologies/{ontology_id}/links/{link_type}/materializations"),
     ],
     "pipelines": [],
+    "studio": [
+        ("get", "get", "/studio/personalization"),
+        ("save", "put", "/studio/personalization"),
+        ("favorite", "put", "/studio/favorites"),
+        ("reorder", "put", "/studio/favorites/order"),
+        ("clearRecent", "delete", "/studio/recent"),
+        ("open", "post", "/studio/open"),
+    ],
 }
 manifest["applications"] = [
     ("create", "post", "/projects/{project_id}/applications"),

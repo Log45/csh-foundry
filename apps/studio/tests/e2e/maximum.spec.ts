@@ -1,3 +1,4 @@
+import { openApp } from "./login";
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import { login } from "./login";
@@ -37,7 +38,7 @@ test("exact 1 GiB browser upload streams through BFF and asynchronous validation
   try {
     await login(page);
     await page.unroute("https://127.0.0.1/oidc/**");
-    await page.getByRole("button", { name: "Projects", exact: true }).click();
+    await openApp(page, "Projects");
     const name = `Maximum browser Project ${Date.now()}`;
     await page.getByLabel("New Project name").fill(name);
     await page

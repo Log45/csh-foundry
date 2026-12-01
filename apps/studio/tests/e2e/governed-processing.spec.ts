@@ -1,3 +1,4 @@
+import { openApp } from "./login";
 import { test, expect } from "@playwright/test";
 import { login } from "./login";
 
@@ -6,7 +7,7 @@ test("governed media, typed functions and manual automations use the authenticat
 }) => {
   expect(process.env.FOUNDRY_ARTIFACT_BACKEND).toBe("s3");
   await login(page);
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await openApp(page, "Projects");
   const project = `Processing ${Date.now()}`;
   await page.getByLabel("New Project name").fill(project);
   await page

@@ -20,9 +20,24 @@ vi.mock("../features/manager", () => ({
     <button onClick={refresh}>Refresh ontology</button>
   ),
 }));
+vi.mock("../features/studio/state", async (original) => ({
+  ...(await original<object>()),
+  useStudio: () => ({
+    state: undefined,
+    busy: false,
+    error: "",
+    refresh: vi.fn(),
+    launch: vi.fn(),
+    favorite: vi.fn(),
+    save: vi.fn(),
+    clear: vi.fn(),
+    reorder: vi.fn(),
+  }),
+}));
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  window.history.replaceState(null, "", "/");
 });
 it("asks for a name and opens the workspace after creation", async () => {
   mocks.session
@@ -57,13 +72,14 @@ it("asks for a name and opens the workspace after creation", async () => {
 });
 
 it("keeps the newest ontology read when an older request completes after activation", async () => {
+  window.history.replaceState(null, "", "/?workspace=manager");
   mocks.session.mockResolvedValue({
     csrf: "test",
     tenant: "tenant",
     tenants: [{ id: "tenant", name: "Tenant" }],
     me: {
       principal: { principal_id: "principal" },
-      permissions: ["schema:read"],
+      permissions: ["schema:read", "ontology:read"],
     },
   });
   const ontology = { id: "m", name: "M", active_version: null };
@@ -178,4 +194,39 @@ it("opens Files for a Project reader with no ontology selection", async () => {
     screen.queryByRole("heading", { name: "Publish and activate a schema" }),
   ).toBeNull();
   window.history.replaceState(null, "", "/");
+});
+
+it("clears ontology metadata when refreshed permissions revoke catalog access", async () => {
+  const identity = {
+    principal: { principal_id: "p" },
+    policy_version: 1,
+    permissions: ["ontology:read", "schema:read"],
+  };
+  mocks.session
+    .mockResolvedValueOnce({
+      csrf: "c",
+      tenant: "t",
+      tenants: [{ id: "t", name: "Tenant" }],
+      me: identity,
+    })
+    .mockResolvedValueOnce({
+      csrf: "c",
+      tenant: "t",
+      tenants: [{ id: "t", name: "Tenant" }],
+      me: { ...identity, policy_version: 2, permissions: ["tenant:read"] },
+    });
+  mocks.api.mockResolvedValue([
+    { id: "ProtectedOntology", name: "Protected", active_version: null },
+  ]);
+  render(<Workspace />);
+  await screen.findByRole("heading", {
+    name: "ProtectedOntology",
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Refresh permissions" }));
+  await screen.findByRole("heading", {
+    name: "Welcome to Foundry",
+  });
+  expect(
+    screen.queryByRole("option", { name: "ProtectedOntology" }),
+  ).toBeNull();
 });

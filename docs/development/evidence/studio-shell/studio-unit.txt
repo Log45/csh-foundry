@@ -1,0 +1,16 @@
+
+> @foundry/studio@0.8.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/log/Documents/code/csh-foundry/apps/studio
+
+
+ Test Files  19 passed (19)
+      Tests  142 passed (142)
+   Start at  10:52:30
+   Duration  2.82s (environment 49%, tests 33%, import 14%, transform 4%)
+
+    Isolate  19 workers spawned · ~569ms startup each (spawn + environment, per file)
+             at least ~633ms faster with isolate: false — reuses workers across files instead of one per file
+

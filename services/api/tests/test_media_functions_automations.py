@@ -14,6 +14,7 @@ from alembic.config import Config
 from ontology_platform.artifacts.contracts import CreateArtifact
 from ontology_platform.automations.contracts import AutomationDefinition, Enable, Trigger
 from ontology_platform.automations.service import AutomationService, next_instant
+from ontology_platform.db.governance import SCHEMA_REVISION
 from ontology_platform.db.models import (
     AutomationState,
     ExecutionJob,
@@ -371,7 +372,7 @@ def test_g_migration_upgrade_preserves_previous_data_and_drift(historical_databa
     with engine.begin() as c:
         assert c.scalar(text("SELECT value FROM phase17_sentinel")) == "preserved"
         c.execute(text("DROP TABLE phase17_sentinel"))
-        assert c.scalar(text("SELECT version_num FROM alembic_version")) == "0030_directory_shares"
+        assert c.scalar(text("SELECT version_num FROM alembic_version")) == SCHEMA_REVISION
         config = Config(str(ROOT / "alembic.ini"))
         config.attributes["connection"] = c
         command.check(config)

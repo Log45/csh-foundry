@@ -7,6 +7,7 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from ontology_platform.artifacts.contracts import CreateArtifact
+from ontology_platform.db.governance import SCHEMA_REVISION
 from ontology_platform.db.models import PipelineDraft, PipelineGraph
 from ontology_platform.errors import ApplicationError
 from ontology_platform.execution.worker import ExecutionWorker
@@ -305,7 +306,7 @@ def test_phase18_migration_preserves_previous_head_and_has_no_drift(
     with engine.begin() as connection:
         assert connection.scalar(text("SELECT value FROM phase18_sentinel")) == "preserved"
         assert connection.scalar(text("SELECT version_num FROM alembic_version")) == (
-            "0030_directory_shares"
+            SCHEMA_REVISION
         )
         assert connection.scalar(text("SELECT to_regclass('pipeline_drafts')")) == (
             "pipeline_drafts"

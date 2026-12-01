@@ -188,3 +188,5 @@ Production remains blocked under PLANS.md §23B. Pipeline execution is documente
 
 - [Media Sets, Functions and Automations](media-functions-automations.md): immutable media snapshots,
   typed trusted logic, shared durable execution and governed manual/scheduled/action-event triggers.
+
+[Studio personalization and launching](studio.md) documents the authenticated A/B contracts.

@@ -204,6 +204,14 @@ export interface EndpointInput {
   "pipelines.visualize": Input<
     operations["graph_visualize_api_v1_pipelines__pipeline_id__definitions__definition_id__visualize_post"]
   >;
+  "studio.get": Input<operations["get_api_v1_studio_personalization_get"]>;
+  "studio.save": Input<operations["save_api_v1_studio_personalization_put"]>;
+  "studio.favorite": Input<operations["favorite_api_v1_studio_favorites_put"]>;
+  "studio.reorder": Input<
+    operations["reorder_api_v1_studio_favorites_order_put"]
+  >;
+  "studio.clearRecent": Input<operations["clear_api_v1_studio_recent_delete"]>;
+  "studio.open": Input<operations["open_item_api_v1_studio_open_post"]>;
   "applications.create": Input<
     operations["create_api_v1_projects__project_id__applications_post"]
   >;
@@ -550,6 +558,14 @@ export interface EndpointOutput {
   "pipelines.visualize": Output<
     operations["graph_visualize_api_v1_pipelines__pipeline_id__definitions__definition_id__visualize_post"]
   >;
+  "studio.get": Output<operations["get_api_v1_studio_personalization_get"]>;
+  "studio.save": Output<operations["save_api_v1_studio_personalization_put"]>;
+  "studio.favorite": Output<operations["favorite_api_v1_studio_favorites_put"]>;
+  "studio.reorder": Output<
+    operations["reorder_api_v1_studio_favorites_order_put"]
+  >;
+  "studio.clearRecent": Output<operations["clear_api_v1_studio_recent_delete"]>;
+  "studio.open": Output<operations["open_item_api_v1_studio_open_post"]>;
   "applications.create": Output<
     operations["create_api_v1_projects__project_id__applications_post"]
   >;
@@ -1346,6 +1362,38 @@ export function endpoints(send: Transport) {
           true,
           options,
         ),
+    },
+    studio: {
+      get: (
+        input: EndpointInput["studio.get"],
+        options?: RequestOptions,
+      ): Promise<EndpointOutput["studio.get"]> =>
+        send("GET", "/api/v1/studio/personalization", input, true, options),
+      save: (
+        input: EndpointInput["studio.save"],
+        options?: RequestOptions,
+      ): Promise<EndpointOutput["studio.save"]> =>
+        send("PUT", "/api/v1/studio/personalization", input, false, options),
+      favorite: (
+        input: EndpointInput["studio.favorite"],
+        options?: RequestOptions,
+      ): Promise<EndpointOutput["studio.favorite"]> =>
+        send("PUT", "/api/v1/studio/favorites", input, false, options),
+      reorder: (
+        input: EndpointInput["studio.reorder"],
+        options?: RequestOptions,
+      ): Promise<EndpointOutput["studio.reorder"]> =>
+        send("PUT", "/api/v1/studio/favorites/order", input, false, options),
+      clearRecent: (
+        input: EndpointInput["studio.clearRecent"],
+        options?: RequestOptions,
+      ): Promise<EndpointOutput["studio.clearRecent"]> =>
+        send("DELETE", "/api/v1/studio/recent", input, false, options),
+      open: (
+        input: EndpointInput["studio.open"],
+        options?: RequestOptions,
+      ): Promise<EndpointOutput["studio.open"]> =>
+        send("POST", "/api/v1/studio/open", input, false, options),
     },
     applications: {
       create: (

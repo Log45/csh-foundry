@@ -7,6 +7,7 @@ import { ResourceCreation, ResourceSharing } from "../projects";
 import { AssetActions } from "./asset-actions";
 import { browseFiles, writable, type BrowsePage, type FileEntry } from "./data";
 import { fileLink, useFilesNavigation } from "./navigation";
+import { ResourcePin } from "../studio/state";
 import { ResourceOpener } from "./resource-opener";
 const types = [
   "DATASET",
@@ -64,13 +65,48 @@ export function Files({
   ]);
   const page = result?.query === query ? result.page : undefined;
   const selected = page?.entries.find((e) => e.id === nav.selected);
-  const opened = page?.entries.find((e) => e.id === nav.opened && e.resource);
+  const [direct, setDirect] = useState<{
+    id: string;
+    entry: FileEntry;
+    query: string;
+  }>();
+  const opened =
+    page?.entries.find((e) => e.id === nav.opened && e.resource) ??
+    (page && direct?.id === nav.opened && direct.query === query
+      ? direct.entry
+      : undefined);
+  useEffect(() => {
+    let live = true;
+    setDirect(undefined);
+    if (nav.opened && page && !page.entries.some((e) => e.id === nav.opened)) {
+      void api<FileEntry>(
+        `/api/v1/studio/resources/${encodeURIComponent(nav.opened)}`,
+      )
+        .then((entry) => {
+          if (live) setDirect({ id: nav.opened, entry, query });
+        })
+        .catch(() => {
+          if (live)
+            setError(
+              "Resource unavailable. It may have moved or access may have changed.",
+            );
+        });
+    }
+    return () => {
+      live = false;
+    };
+  }, [api, nav.opened, page, query]);
   const project = page?.project;
   const editable =
     project?.state === "ACTIVE" &&
     ["owner", "editor"].includes(project.role) &&
     can("project:write") &&
     nav.scope !== "shared";
+  useEffect(() => {
+    const revalidate = () => setRefresh((n) => n + 1);
+    window.addEventListener("focus", revalidate);
+    return () => window.removeEventListener("focus", revalidate);
+  }, []);
   function reload() {
     setRefresh((n) => n + 1);
     setNewKind("");
@@ -323,7 +359,8 @@ export function Files({
                 </p>
               )}
               {page &&
-                ((nav.selected && !selected) || (nav.opened && !opened)) && (
+                ((nav.selected && !selected && !opened) ||
+                  (nav.opened && !opened)) && (
                   <Notice>
                     Selected entry unavailable in this location. Reload or
                     browse to its current location.
@@ -591,7 +628,9 @@ export function Files({
                 Close editor
               </button>
               <h3>{opened.name}</h3>
+              <ResourcePin id={opened.id} name={opened.name} />
               <ResourceOpener
+                key={opened.id}
                 api={api}
                 resource={opened.resource}
                 writable={writable(opened, can)}

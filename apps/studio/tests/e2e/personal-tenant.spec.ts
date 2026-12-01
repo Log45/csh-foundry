@@ -1,3 +1,4 @@
+import { openApp } from "./login";
 import { expect, test } from "@playwright/test";
 import { login, signIn } from "./login";
 
@@ -37,13 +38,11 @@ test("shares an ontology across tenants and revokes it from Studio", async ({
     await tenant.selectOption(owningTenant);
 
     await signIn(recipient, "newcomer");
-    await recipient
-      .getByRole("button", { name: "Sharing", exact: true })
-      .click();
+    await openApp(recipient, "Sharing");
     const principal = recipient.getByText(/^Principal ID /).locator("code");
     await expect(principal).toHaveText(/^[a-f0-9-]{36}$/);
 
-    await owner.getByRole("button", { name: "Sharing", exact: true }).click();
+    await openApp(owner, "Sharing");
     await owner.getByRole("button", { name: "Shared by me" }).click();
     await owner
       .getByLabel("Resource", { exact: true })
@@ -64,9 +63,7 @@ test("shares an ontology across tenants and revokes it from Studio", async ({
     await expect(owner.getByText(/viewer · pending/)).toBeVisible();
 
     await recipient.reload();
-    await recipient
-      .getByRole("button", { name: "Sharing", exact: true })
-      .click();
+    await openApp(recipient, "Sharing");
     await expect(
       recipient.getByText(`Owning tenant ${owningTenant}`),
     ).toBeVisible();
@@ -81,9 +78,7 @@ test("shares an ontology across tenants and revokes it from Studio", async ({
     await owner.getByRole("button", { name: "Revoke share" }).click();
     await expect(owner.getByText(/viewer · revoked/)).toBeVisible();
     await recipient.reload();
-    await recipient
-      .getByRole("button", { name: "Sharing", exact: true })
-      .click();
+    await openApp(recipient, "Sharing");
     await expect(recipient.getByText(/viewer · revoked/)).toBeVisible();
     await expect(
       recipient.getByRole("button", { name: "Open shared resource" }),

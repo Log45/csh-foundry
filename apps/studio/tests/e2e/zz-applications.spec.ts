@@ -1,3 +1,4 @@
+import { openApp } from "./login";
 import { test, expect, type Page } from "@playwright/test";
 import { login } from "./login";
 async function api(page: Page, path: string, method = "GET", body?: unknown) {
@@ -30,6 +31,7 @@ test("visual manufacturing application publishes and invokes an audited canonica
 }, info) => {
   page.on("dialog", (dialog) => dialog.accept());
   await login(page);
+  await openApp(page, "Ontology Manager");
   const ontology = await api(page, "/api/v1/ontologies/manufacturing");
   if (!ontology.active_version) {
     await page
@@ -55,7 +57,7 @@ test("visual manufacturing application publishes and invokes an audited canonica
       temperatureCelsius: "42.0",
     },
   });
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await openApp(page, "Projects");
   const projectName = `Applications ${Date.now()}`;
   await page.getByLabel("New Project name").fill(projectName);
   await page

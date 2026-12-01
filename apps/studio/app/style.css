@@ -518,7 +518,7 @@ aside {
 aside .field {
   flex: none;
 }
-aside .row:has(button:disabled + button:disabled) {
+.shell > aside > .row:has(button:disabled + button:disabled) {
   display: none;
 }
 @media (max-width: 850px) {
@@ -1142,5 +1142,70 @@ aside .row:has(button:disabled + button:disabled) {
   }
   .shell > aside {
     height: auto;
+  }
+}
+
+/* Shared Studio navigation uses the existing theme tokens and semantic controls. */
+.studio-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+.studio-cards .panel {
+  margin: 0;
+}
+.studio-nav-section {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.studio-nav-section ul,
+.studio-items {
+  list-style: none;
+  padding: 0;
+}
+.studio-nav-section li {
+  margin: 6px 0;
+}
+.studio-nav-section p,
+.studio-items small,
+.studio-cards small {
+  color: var(--muted);
+}
+.studio-items small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.studio-search {
+  display: block;
+  padding: 12px;
+  color: var(--muted);
+}
+.studio-app-icon {
+  font-size: 28px;
+  display: block;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.shell > aside {
+  overflow-y: auto;
+}
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .shell > aside {
+    position: static;
+    height: auto;
+    max-height: none;
+  }
+  .studio-cards {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,0 +1,20 @@
+All checks passed!
+350 files already formatted
+Success: no issues found in 177 source files
+
+> check:generated
+> python3 scripts/generate_platform_sdk.py --check && node scripts/check_sdk_schema.mjs
+
+PASS generated schema drift
+
+> @foundry/studio@0.8.0 format:check
+> prettier --check "app/**/*.{ts,tsx,css}" "components/**/*.tsx" "features/**/*.tsx" lib/api.ts lib/server.ts "tests/**/*.{ts,tsx,mjs}" next.config.ts playwright.config.ts vitest.config.ts proxy.ts instrumentation.ts
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> format:check
+> prettier --check "packages/{typescript-sdk,react-sdk}/src/**/*.{ts,tsx}" "apps/sdk-example/{src,app,tests}/**/*.{ts,tsx}" "apps/sdk-example/*.ts" "tests/sdk/**/*.{ts,tsx,mjs}" "scripts/*.mjs"
+
+Checking formatting...
+All matched files use Prettier code style!

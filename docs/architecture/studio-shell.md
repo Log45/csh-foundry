@@ -1,0 +1,28 @@
+# Studio shell
+
+Studio's shared shell provides Home, a compact customizable sidebar, an Applications library and
+User settings. See [ADR 0055](../decisions/0055-studio-shell-personalization.md) and the
+[validation report](../development/studio-shell-report.md).
+
+The shell always offers Home, Files, Applications, clearly deferred Search, and User settings.
+Recent apps default to four. Pin apps in Applications and resources in Files; use named Up/Down
+buttons to order favorites and section buttons to collapse them. Settings controls theme, landing,
+recent-app count and history. Favorites and preferences are private to the signed-in user within
+each tenant. No ontology selection is needed for these four surfaces.
+
+The complete built-in inventory is server registered. Resource-oriented entries open existing
+Files filters rather than pretending to be new workspace implementations. Custom application
+resources are separately listed, with View/Edit and latest-publication Run using the existing
+runtime. Missing publications, permissions and incompatible dependencies fail closed. The library
+shows only a bounded preview of custom resources and links to paginated Files for the rest.
+
+Explicit workspace/Files links take precedence over saved landing preferences. Browser back and
+forward restore workspace and ontology context. Stable resource IDs survive rename/move; current
+metadata and owning-Project permissions determine each subsequent open. No arbitrary URLs or code
+can become a registration or saved landing target. The browser-global theme cookie continues to
+work before sign-in; an explicit tenant theme supersedes that display fallback after authentication.
+
+Modules: `ontology_platform/studio` owns registration and personalization; `features/studio` owns
+shell views and client state; Files retains resource rendering; existing domain services own all
+business mutations. Migration 0031 adds one private table. No storage service or operational/RDF
+schema changes are involved.
