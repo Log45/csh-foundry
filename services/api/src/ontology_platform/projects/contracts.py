@@ -65,6 +65,10 @@ class CreateFolder(Model):
     parent_id: UUID | None = None
 
 
+class CreateFolderAtDestination(CreateFolder):
+    expected_folder_revision: int | None = Field(default=None, ge=1)
+
+
 class UpdateFolder(CreateFolder, Expected):
     pass
 

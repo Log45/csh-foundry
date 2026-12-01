@@ -1,0 +1,6 @@
+
+> format:check
+> prettier --check "packages/{typescript-sdk,react-sdk}/src/**/*.{ts,tsx}" "apps/sdk-example/{src,app,tests}/**/*.{ts,tsx}" "apps/sdk-example/*.ts" "tests/sdk/**/*.{ts,tsx,mjs}" "scripts/*.mjs"
+
+Checking formatting...
+All matched files use Prettier code style!

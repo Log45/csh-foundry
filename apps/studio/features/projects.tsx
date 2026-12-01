@@ -1,11 +1,7 @@
 "use client";
-import { CreateApplicationPanel } from "./applications";
-import { CreateGovernedPanel } from "./governed-processing";
-import { CreateMappingPanel } from "@/features/mappings";
-import { CreatePipelinePanel } from "@/features/pipelines";
-import { CreateDatasetPanel } from "@/features/datasets";
+import { creationRegistry, type ResourceKind } from "./files/creation-registry";
+import { CreationForm } from "./files/creation-forms";
 import { useEffect, useState } from "react";
-import { CreateArtifactPanel } from "./artifacts";
 
 import type { Client } from "@/lib/api";
 import type { components } from "@/lib/api-schema";
@@ -748,42 +744,24 @@ export function ResourceCreation({
 }) {
   return (
     <>
-      <CreateApplicationPanel
-        api={api}
-        project={project}
-        folder={folder}
-        reload={reload}
-      />
-      <CreateGovernedPanel
-        api={api}
-        project={project}
-        folder={folder}
-        reload={reload}
-      />
-      <CreateArtifactPanel
-        api={api}
-        project={project}
-        folder={folder}
-        reload={reload}
-      />
-      <CreateDatasetPanel
-        api={api}
-        project={project}
-        folder={folder}
-        reload={reload}
-      />
-      <CreatePipelinePanel
-        api={api}
-        project={project}
-        folder={folder}
-        reload={reload}
-      />
-      <CreateMappingPanel
-        api={api}
-        project={project}
-        folder={folder}
-        reload={reload}
-      />
+      {creationRegistry
+        .filter(
+          (entry): entry is Extract<typeof entry, { kind: ResourceKind }> =>
+            entry.open === "editor",
+        )
+        .map((entry) => (
+          <details key={entry.kind}>
+            <summary>{entry.label}</summary>
+            <p>{entry.description}</p>
+            <CreationForm
+              kind={entry.kind}
+              api={api}
+              project={project}
+              folder={folder}
+              reload={reload}
+            />
+          </details>
+        ))}
     </>
   );
 }

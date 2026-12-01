@@ -20,8 +20,13 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("--browser", action="store_true")
 parser.add_argument("--full", action="store_true")
+parser.add_argument(
+    "--test-file", action="append", default=[], help="Additional scoped storage acceptance tests"
+)
 parser.add_argument("--datasets", action="store_true", help="Include dataset storage regression")
-parser.add_argument("--browser-spec", help="Run one Playwright spec with --browser")
+parser.add_argument(
+    "--browser-spec", action="append", help="Run selected Playwright specs with --browser"
+)
 args = parser.parse_args()
 if args.browser_spec and not args.browser:
     parser.error("--browser-spec requires --browser")
@@ -116,6 +121,7 @@ with tempfile.TemporaryDirectory(prefix="foundry-phase12-") as directory:
                 "pytest",
                 "services/api/tests/test_artifacts.py",
                 *(["services/api/tests/test_datasets.py"] if args.datasets else []),
+                *args.test_file,
                 "-ra",
                 "--tb=short",
             )
@@ -125,7 +131,7 @@ with tempfile.TemporaryDirectory(prefix="foundry-phase12-") as directory:
                 "run",
                 "python",
                 "scripts/test_studio.py",
-                *([args.browser_spec] if args.browser_spec else []),
+                *(args.browser_spec or []),
             )
     finally:
         subprocess.run(

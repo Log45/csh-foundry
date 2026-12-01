@@ -1,4 +1,5 @@
 "use client";
+import { useCreationTask } from "./files/creation-task";
 import { manufacturingApplication } from "./application-example";
 import { useEffect, useState } from "react";
 import type { FoundryClient, components } from "@foundry/sdk";
@@ -36,14 +37,16 @@ export function CreateApplicationPanel({
   project,
   folder,
   reload,
+  onCreated,
 }: {
   api: Client;
   project: string;
   folder: string | null;
   reload: () => void;
+  onCreated?: (resource: components["schemas"]["ResourceView"]) => void;
 }) {
   const [name, setName] = useState("");
-  const task = useTask();
+  const task = useCreationTask();
   return (
     <details>
       <summary>Create application</summary>
@@ -51,12 +54,17 @@ export function CreateApplicationPanel({
         onSubmit={(e) => {
           e.preventDefault();
           void task.run(async () => {
-            await api(`/api/v1/projects/${project}/applications`, "POST", {
-              name,
-              folder_id: folder,
-            });
+            const resource = await api<components["schemas"]["ResourceView"]>(
+              `/api/v1/projects/${project}/applications`,
+              "POST",
+              {
+                name,
+                folder_id: folder,
+              },
+            );
             setName("");
-            reload();
+            if (onCreated) onCreated(resource);
+            else reload();
           });
         }}
       >

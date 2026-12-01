@@ -10,9 +10,12 @@ class CreateArtifact(Model):
     name: Name
     description: str = Field(default="", max_length=4000)
     folder_id: UUID | None = None
+    expected_folder_revision: int | None = Field(default=None, ge=1)
 
 
 class InitiateUpload(Model):
+    # Optional client reservation identity; scoped to tenant and resource.
+    upload_id: UUID | None = None
     filename: Name
     size: int = Field(ge=0, le=1073741824)
     checksum: str = Field(pattern=r"^[a-f0-9]{64}$")

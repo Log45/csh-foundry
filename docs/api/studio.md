@@ -63,3 +63,19 @@ sessions are forbidden. Existing same-tenant resource shares are included with o
 suppression; incoming cross-tenant shares are not traversed. Responses are no-store. Reads do not
 record usage or initialize personalization. SDK methods are `client.studio.search` and
 `client.studio.searchOpen`, with generated React hooks. See [ADR 0056](../decisions/0056-global-search.md).
+
+## Files creation (release D)
+
+Files creation reuses the existing Project, folder and domain endpoints. There is no generic
+create-resource endpoint or creation app registration. `CreateArtifact` adds optional
+`expected_folder_revision` (positive integer); artifact, dataset, pipeline, application, mapping,
+media-set, function and automation creation check that folder revision in the mutation transaction.
+The folder POST accepts `CreateFolderAtDestination` with the same optional revision check.
+Existing callers may omit it. Stale revisions return 412; inactive/revoked destinations fail closed.
+
+`InitiateUpload` and `InitiateDataset` add optional `upload_id` (UUID). Within one tenant/resource,
+replay by the same creator with identical metadata returns the existing version, including an
+already committed version. Filename, byte count, SHA-256, source and dataset format must match;
+conflicts return 409. Authority is rechecked on every replay. Calls omitting it create fresh versions.
+This reuses durable version identities, rather than adding a general idempotency service. Do not
+reuse an upload ID after authorized pending-version cleanup. See ADR 0057 for recovery boundaries.

@@ -1,0 +1,92 @@
+PASS disabled Compose profile requires no MinIO services
+ Network phase12-7a6bd22bfeb1_default  Creating
+ Network phase12-7a6bd22bfeb1_default  Created
+ Volume "phase12-7a6bd22bfeb1_minio-data"  Creating
+ Volume "phase12-7a6bd22bfeb1_minio-data"  Created
+ Container phase12-7a6bd22bfeb1-minio-1  Creating
+ minio The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested 
+ Container phase12-7a6bd22bfeb1-minio-1  Created
+ Container phase12-7a6bd22bfeb1-minio-1  Starting
+ Container phase12-7a6bd22bfeb1-minio-1  Started
+ Container phase12-7a6bd22bfeb1-minio-1  Waiting
+ Container phase12-7a6bd22bfeb1-minio-1  Healthy
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+ Container phase12-7a6bd22bfeb1-minio-1  Restarting
+ Container phase12-7a6bd22bfeb1-minio-1  Started
+ Container phase12-7a6bd22bfeb1-minio-1  Running
+ Container phase12-7a6bd22bfeb1-minio-1  Waiting
+ Container phase12-7a6bd22bfeb1-minio-1  Healthy
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+PASS MinIO initialization repeated and bytes retained after restart
+============================= test session starts ==============================
+platform darwin -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/log/Documents/code/csh-foundry
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collected 136 items
+
+services/api/tests/test_artifacts.py ..............                      [ 10%]
+services/api/tests/test_datasets.py .................................... [ 36%]
+.                                                                        [ 37%]
+services/api/tests/test_files_creation.py .....                          [ 41%]
+services/api/tests/test_media_functions_automations.py ................. [ 53%]
+.......................                                                  [ 70%]
+services/api/tests/test_pipeline_graphs.py ..............                [ 80%]
+services/api/tests/test_applications.py ..........................       [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 136 passed, 3 warnings in 51.31s =======================
+
+> @foundry/studio@0.8.0 test:e2e
+> playwright test files-creation.spec.ts files.spec.ts search.spec.ts studio-shell.spec.ts theme.spec.ts application-security.spec.ts
+
+
+Running 12 tests using 1 worker
+
+(node:55806) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/application-security.spec.ts:25:1 › another signed-in principal cannot borrow application, object or action authority (2.3s)
+  ✓   2 tests/e2e/files-creation.spec.ts:33:1 › Release D creates governed resources from Files and recovers immutable uploads (7.4s)
+  ✓   3 tests/e2e/files-creation.spec.ts:214:1 › Release D denies read-only creation and clears revoked destinations (1.6s)
+  ✓   4 tests/e2e/files.spec.ts:32:1 › Files manufacturing navigation, history, details, actions and responsive layout (2.7s)
+  ✓   5 tests/e2e/files.spec.ts:165:1 › Files creation, governed share, lazy move, conflicts and archive (4.9s)
+  ✓   6 tests/e2e/search.spec.ts:3:1 › global search keyboard, history, opening, themes and responsive layout (2.9s)
+  ✓   7 tests/e2e/search.spec.ts:108:1 › search lifecycle, direct resource opening, revocation, tenant switching and logout (4.1s)
+  ✓   8 tests/e2e/studio-shell.spec.ts:27:1 › Studio Home, app library, favorites, persisted settings and navigation history (2.4s)
+  ✓   9 tests/e2e/studio-shell.spec.ts:144:1 › resource favorites survive move/rename, reopen by ID, and hide archived metadata (1.8s)
+  ✓  10 tests/e2e/studio-shell.spec.ts:221:1 › revocation removes favorite metadata and logout clears navigation (1.9s)
+  ✓  11 tests/e2e/theme.spec.ts:4:1 › top toggle persists a shared Studio and Files palette (1.9s)
+  ✓  12 tests/e2e/theme.spec.ts:134:1 › theme is available before sign-in and ignores invalid preference cookies (376ms)
+
+  12 passed (35.1s)
+ Container phase12-7a6bd22bfeb1-minio-1  Stopping
+ Container phase12-7a6bd22bfeb1-minio-1  Stopped
+ Container phase12-7a6bd22bfeb1-minio-1  Removing
+ Container phase12-7a6bd22bfeb1-minio-1  Removed
+ Network phase12-7a6bd22bfeb1_default  Removing
+ Volume phase12-7a6bd22bfeb1_minio-data  Removing
+ Volume phase12-7a6bd22bfeb1_minio-data  Removed
+ Network phase12-7a6bd22bfeb1_default  Removed

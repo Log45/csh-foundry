@@ -1,0 +1,134 @@
+PASS disabled Compose profile requires no MinIO services
+ Network phase12-61de64c2af62_default  Creating
+ Network phase12-61de64c2af62_default  Created
+ Volume "phase12-61de64c2af62_minio-data"  Creating
+ Volume "phase12-61de64c2af62_minio-data"  Created
+ Container phase12-61de64c2af62-minio-1  Creating
+ minio The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested 
+ Container phase12-61de64c2af62-minio-1  Created
+ Container phase12-61de64c2af62-minio-1  Starting
+ Container phase12-61de64c2af62-minio-1  Started
+ Container phase12-61de64c2af62-minio-1  Waiting
+ Container phase12-61de64c2af62-minio-1  Healthy
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+ Container phase12-61de64c2af62-minio-1  Restarting
+ Container phase12-61de64c2af62-minio-1  Started
+ Container phase12-61de64c2af62-minio-1  Running
+ Container phase12-61de64c2af62-minio-1  Waiting
+ Container phase12-61de64c2af62-minio-1  Healthy
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+PASS MinIO initialization repeated and bytes retained after restart
+============================= test session starts ==============================
+platform darwin -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/log/Documents/code/csh-foundry
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collected 55 items
+
+services/api/tests/test_artifacts.py ..............                      [ 25%]
+services/api/tests/test_datasets.py .................................... [ 90%]
+.                                                                        [ 92%]
+services/api/tests/test_files_creation.py ....                           [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 55 passed, 3 warnings in 26.24s ========================
+
+> @foundry/studio@0.8.0 test:e2e
+> playwright test files-creation.spec.ts files.spec.ts search.spec.ts studio-shell.spec.ts theme.spec.ts application-security.spec.ts
+
+
+Running 12 tests using 1 worker
+
+(node:52379) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/application-security.spec.ts:25:1 › another signed-in principal cannot borrow application, object or action authority (2.1s)
+  ✘   2 tests/e2e/files-creation.spec.ts:33:1 › Release D creates governed resources from Files and recovers immutable uploads (7.3m)
+(node:52853) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 tests/e2e/files-creation.spec.ts:214:1 › Release D denies read-only creation and clears revoked destinations (3.0s)
+  ✓   4 tests/e2e/files.spec.ts:32:1 › Files manufacturing navigation, history, details, actions and responsive layout (3.1s)
+  ✓   5 tests/e2e/files.spec.ts:165:1 › Files creation, governed share, lazy move, conflicts and archive (6.2s)
+  ✓   6 tests/e2e/search.spec.ts:3:1 › global search keyboard, history, opening, themes and responsive layout (3.4s)
+  ✓   7 tests/e2e/search.spec.ts:108:1 › search lifecycle, direct resource opening, revocation, tenant switching and logout (3.7s)
+  ✓   8 tests/e2e/studio-shell.spec.ts:27:1 › Studio Home, app library, favorites, persisted settings and navigation history (2.4s)
+  ✓   9 tests/e2e/studio-shell.spec.ts:144:1 › resource favorites survive move/rename, reopen by ID, and hide archived metadata (1.7s)
+  ✓  10 tests/e2e/studio-shell.spec.ts:221:1 › revocation removes favorite metadata and logout clears navigation (2.2s)
+  ✓  11 tests/e2e/theme.spec.ts:4:1 › top toggle persists a shared Studio and Files palette (1.9s)
+  ✓  12 tests/e2e/theme.spec.ts:134:1 › theme is available before sign-in and ignores invalid preference cookies (394ms)
+
+
+  1) tests/e2e/files-creation.spec.ts:33:1 › Release D creates governed resources from Files and recovers immutable uploads 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for getByRole('region', { name: 'Files workspace' }).getByRole('menuitem', { name: 'Pipeline', exact: true })
+
+
+      40 |   async function newItem(label: string) {
+      41 |     await files.getByRole("button", { name: "New", exact: true }).click();
+    > 42 |     await files.getByRole("menuitem", { name: label, exact: true }).click();
+         |                                                                     ^
+      43 |   }
+      44 |   await newItem("New Project");
+      45 |   await files.getByLabel("New Project name").fill("Release D creation");
+        at newItem (/Users/log/Documents/code/csh-foundry/apps/studio/tests/e2e/files-creation.spec.ts:42:69)
+        at /Users/log/Documents/code/csh-foundry/apps/studio/tests/e2e/files-creation.spec.ts:162:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/files-creation-Release-D-c-6b8e0--recovers-immutable-uploads/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/files-creation-Release-D-c-6b8e0--recovers-immutable-uploads/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/files-creation-Release-D-c-6b8e0--recovers-immutable-uploads/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/files-creation-Release-D-c-6b8e0--recovers-immutable-uploads/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/files-creation.spec.ts:33:1 › Release D creates governed resources from Files and recovers immutable uploads 
+  11 passed (7.9m)
+ Container phase12-61de64c2af62-minio-1  Stopping
+ Container phase12-61de64c2af62-minio-1  Stopped
+ Container phase12-61de64c2af62-minio-1  Removing
+ Container phase12-61de64c2af62-minio-1  Removed
+ Network phase12-61de64c2af62_default  Removing
+ Volume phase12-61de64c2af62_minio-data  Removing
+ Volume phase12-61de64c2af62_minio-data  Removed
+ Network phase12-61de64c2af62_default  Removed
+Traceback (most recent call last):
+  File "/Users/log/Documents/code/csh-foundry/scripts/validate_phase12.py", line 129, in <module>
+    run(
+  File "/Users/log/Documents/code/csh-foundry/scripts/validate_phase12.py", line 74, in run
+    subprocess.run(list(cmd), cwd=root, env=env, check=True)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['uv', 'run', 'python', 'scripts/test_studio.py', 'files-creation.spec.ts', 'files.spec.ts', 'search.spec.ts', 'studio-shell.spec.ts', 'theme.spec.ts', 'application-security.spec.ts']' returned non-zero exit status 1.

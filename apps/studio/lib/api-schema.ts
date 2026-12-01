@@ -4705,13 +4705,17 @@ export interface components {
             description?: string;
             /** Folder Id */
             folder_id?: string | null;
+            /** Expected Folder Revision */
+            expected_folder_revision?: number | null;
         };
-        /** CreateFolder */
-        CreateFolder: {
+        /** CreateFolderAtDestination */
+        CreateFolderAtDestination: {
             /** Name */
             name: string;
             /** Parent Id */
             parent_id?: string | null;
+            /** Expected Folder Revision */
+            expected_folder_revision?: number | null;
         };
         /** CreateProject */
         CreateProject: {
@@ -5848,6 +5852,8 @@ export interface components {
         };
         /** InitiateDataset */
         InitiateDataset: {
+            /** Upload Id */
+            upload_id?: string | null;
             /** Filename */
             filename: string;
             /** Size */
@@ -5867,6 +5873,8 @@ export interface components {
         };
         /** InitiateUpload */
         InitiateUpload: {
+            /** Upload Id */
+            upload_id?: string | null;
             /** Filename */
             filename: string;
             /** Size */
@@ -9565,7 +9573,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreateFolder"];
+                "application/json": components["schemas"]["CreateFolderAtDestination"];
             };
         };
         responses: {

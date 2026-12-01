@@ -176,20 +176,25 @@ test("Files creation, governed share, lazy move, conflicts and archive", async (
     `/?workspace=files&files_scope=project&files_project_id=${project.id}`,
   );
   const files = page.getByRole("region", { name: "Files workspace" });
-  await expect(files.getByLabel("New", { exact: true })).toBeVisible();
-  await files.getByLabel("New", { exact: true }).selectOption("folder");
+  await files.getByRole("button", { name: "New", exact: true }).click();
+  await files.getByRole("menuitem", { name: "New folder" }).click();
   await files.getByLabel("New folder name").fill("Destination");
   await files
     .getByRole("button", { name: "Create folder", exact: true })
     .click();
+  await files
+    .getByRole("button", { name: "Files in Project", exact: true })
+    .click();
   await expect(
     files.getByRole("button", { name: "Open Destination" }),
   ).toBeVisible();
-  await files.getByLabel("New", { exact: true }).selectOption("resource");
+  await files.getByRole("button", { name: "New", exact: true }).click();
+  await files.getByRole("menuitem", { name: "Dataset", exact: true }).click();
   await files.getByLabel("New dataset name").fill("Action machines");
   await files
     .getByRole("button", { name: "Create dataset", exact: true })
     .click();
+  await files.getByRole("button", { name: "Done — reveal in Files" }).click();
   await expect(
     files.getByRole("button", { name: "Open Action machines" }),
   ).toBeVisible();

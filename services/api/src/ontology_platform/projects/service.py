@@ -400,12 +400,15 @@ class ProjectService(GovernedService):
         with self.scope(p) as s:
             self.project(s, p, project, write=True)
             key = uuid4()
+            self.destination(
+                s, p, project, body.parent_id, getattr(body, "expected_folder_revision", None)
+            )
             self.validate_tree(s, p, project, key, body.parent_id)
             row = Folder(
                 tenant_id=p.tenant_id,
                 project_id=project,
                 id=key,
-                **body.model_dump(),
+                **body.model_dump(exclude={"expected_folder_revision"}),
                 created_by=p.principal_id,
                 updated_by=p.principal_id,
             )
@@ -451,9 +454,22 @@ class ProjectService(GovernedService):
             self.touch(s, p, row, "folder_update" if body else "folder_archive")
             return FolderView.model_validate(row)
 
-    def destination(self, s: Session, p: Principal, project: UUID, key: UUID | None) -> None:
-        if key and self.folder(s, p, project, key).state != "ACTIVE":
-            raise missing("Folder")
+    def destination(
+        self,
+        s: Session,
+        p: Principal,
+        project: UUID,
+        key: UUID | None,
+        revision: int | None = None,
+    ) -> None:
+        if key:
+            folder = self.folder(s, p, project, key)
+            if folder.state != "ACTIVE":
+                raise missing("Folder")
+            if revision is not None:
+                expected(folder, revision)
+        elif revision is not None:
+            raise conflict("A folder revision requires a folder destination")
 
     def register(self, s: Session, p: Principal, project: UUID, body: CreateResource) -> Resource:
         self.destination(s, p, project, body.folder_id)

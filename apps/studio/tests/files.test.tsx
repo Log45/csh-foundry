@@ -265,3 +265,47 @@ it("reopens a stable resource ID outside the current listing page", async () => 
   expect(await screen.findByText("Dataset editor mounted")).toBeTruthy();
   expect(api).toHaveBeenCalledWith(`/api/v1/studio/resources/${entry.id}`);
 });
+
+it("keeps creation input through focus refresh and removes it after read authority is revoked", async () => {
+  window.history.replaceState(
+    null,
+    "",
+    `/?workspace=files&files_scope=project&files_project_id=${project.id}`,
+  );
+  let resolve!: (value: BrowsePage) => void;
+  const writablePage = {
+    ...page,
+    project: { ...project, role: "editor" as const },
+  };
+  const api = vi.fn().mockResolvedValue(writablePage);
+  render(mount(api));
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute("open", "");
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute("open");
+  };
+  fireEvent.click(await screen.findByRole("button", { name: "New" }));
+  fireEvent.click(screen.getByRole("menuitem", { name: "New folder" }));
+  fireEvent.change(screen.getByLabelText("New folder name"), {
+    target: { value: "Keep this name" },
+  });
+  api.mockImplementationOnce(
+    () =>
+      new Promise((r) => {
+        resolve = r;
+      }),
+  );
+  await act(async () => window.dispatchEvent(new Event("focus")));
+  expect(
+    (screen.getByLabelText("New folder name") as HTMLInputElement).value,
+  ).toBe("Keep this name");
+  await act(async () => resolve(writablePage));
+  expect(
+    (screen.getByLabelText("New folder name") as HTMLInputElement).value,
+  ).toBe("Keep this name");
+  api.mockRejectedValue(new Error("revoked"));
+  await act(async () => window.dispatchEvent(new Event("focus")));
+  await screen.findByText(/Location unavailable or request failed/);
+  expect(screen.queryByLabelText("New folder name")).toBeNull();
+});

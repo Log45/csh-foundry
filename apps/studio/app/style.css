@@ -1253,3 +1253,52 @@ a:focus-visible {
 .search-results .badge {
   margin-left: 1rem;
 }
+.files-creation {
+  position: relative;
+}
+.files-creation [role="menu"] {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 20;
+  display: grid;
+  min-width: 210px;
+  padding: 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #0003;
+}
+.files-creation [role="menuitem"] {
+  text-align: left;
+}
+.creation-dialog {
+  width: min(680px, calc(100vw - 2rem));
+  max-height: 85vh;
+  box-sizing: border-box;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.creation-dialog::backdrop {
+  background: #0009;
+}
+.creation-dialog fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.creation-dialog input,
+.creation-dialog select {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.creation-dialog button:focus-visible,
+.files-creation button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

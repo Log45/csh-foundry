@@ -1,4 +1,5 @@
 "use client";
+import { useCreationTask } from "./files/creation-task";
 import { useState } from "react";
 import type { Client } from "@/lib/api";
 import type { components } from "@/lib/api-schema";
@@ -37,25 +38,32 @@ export function CreateMappingPanel({
   project,
   folder,
   reload,
+  onCreated,
 }: {
   api: Client;
   project: string;
   folder: string | null;
   reload: () => void;
+  onCreated?: (resource: components["schemas"]["ResourceView"]) => void;
 }) {
   const [name, setName] = useState("");
-  const task = useTask();
+  const task = useCreationTask();
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
         void task.run(async () => {
-          await api(`/api/v1/projects/${project}/mappings`, "POST", {
-            name,
-            folder_id: folder,
-          });
+          const resource = await api<components["schemas"]["ResourceView"]>(
+            `/api/v1/projects/${project}/mappings`,
+            "POST",
+            {
+              name,
+              folder_id: folder,
+            },
+          );
           setName("");
-          reload();
+          if (onCreated) onCreated(resource);
+          else reload();
         });
       }}
     >

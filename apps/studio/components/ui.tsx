@@ -1,6 +1,7 @@
 "use client";
 import {
   useState,
+  useRef,
   useId,
   cloneElement,
   isValidElement,
@@ -78,8 +79,10 @@ export function Task({
 export function useTask() {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const active = useRef(false);
   async function run(task: () => Promise<void>) {
-    if (busy) return;
+    if (active.current) return;
+    active.current = true;
     setBusy(true);
     setError("");
     try {
@@ -87,6 +90,7 @@ export function useTask() {
     } catch (e) {
       setError(e instanceof Error ? e.message : "Request failed");
     } finally {
+      active.current = false;
       setBusy(false);
     }
   }

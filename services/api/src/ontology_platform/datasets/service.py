@@ -104,6 +104,11 @@ class DatasetService(ArtifactService):
             artifact = nested.initiate(
                 p, key, InitiateUpload(**body.model_dump(exclude={"format"}))
             )
+            previous = s.get(DatasetVersion, (p.tenant_id, key, artifact.id))
+            if previous is not None:
+                if previous.format != body.format:
+                    raise conflict("Upload identity already reserved with another format")
+                return self.view(s, p, key, artifact.id)
             s.add(
                 DatasetVersion(
                     tenant_id=p.tenant_id, artifact_id=key, id=artifact.id, format=body.format

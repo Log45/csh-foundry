@@ -8,7 +8,7 @@ from ontology_platform.projects.contracts import (
     BrowsePage,
     BrowseQuery,
     CatalogImport,
-    CreateFolder,
+    CreateFolderAtDestination,
     CreateProject,
     CreateResource,
     Expected,
@@ -93,7 +93,9 @@ def folders(
 
 
 @router.post("/projects/{project_id}/folders", response_model=FolderView, status_code=201)
-def create_folder(project_id: UUID, body: CreateFolder, actor: Actor, svc: Service) -> FolderView:
+def create_folder(
+    project_id: UUID, body: CreateFolderAtDestination, actor: Actor, svc: Service
+) -> FolderView:
     return svc.create_folder(actor, project_id, body)
 
 

@@ -1,4 +1,6 @@
 "use client";
+import { useCreationTask } from "./files/creation-task";
+import { useUploadReservation } from "./files/upload-reservation";
 import { fileChecksum } from "@/lib/file-checksum";
 import { useContext, useEffect, useState } from "react";
 import type { Client } from "@/lib/api";
@@ -12,25 +14,32 @@ export function CreateDatasetPanel({
   project,
   folder,
   reload,
+  onCreated,
 }: {
   api: Client;
   project: string;
   folder: string | null;
   reload: () => void;
+  onCreated?: (resource: components["schemas"]["ResourceView"]) => void;
 }) {
   const [name, setName] = useState("");
-  const task = useTask();
+  const task = useCreationTask();
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
         void task.run(async () => {
-          await api(`/api/v1/projects/${project}/datasets`, "POST", {
-            name,
-            folder_id: folder,
-          });
+          const resource = await api<components["schemas"]["ResourceView"]>(
+            `/api/v1/projects/${project}/datasets`,
+            "POST",
+            {
+              name,
+              folder_id: folder,
+            },
+          );
           setName("");
-          reload();
+          if (onCreated) onCreated(resource);
+          else reload();
         });
       }}
     >
@@ -55,10 +64,14 @@ export function DatasetPanel({
   api,
   dataset,
   writable,
+  expanded = false,
+  onBusyChange,
 }: {
   api: Client;
   dataset: string;
   writable: boolean;
+  expanded?: boolean;
+  onBusyChange?: (busy: boolean) => void;
 }) {
   const context = useContext(ArtifactContext);
   const [versions, setVersions] = useState<Version[]>([]);
@@ -103,6 +116,10 @@ export function DatasetPanel({
     };
   }, [api, validationJobs]);
   const task = useTask();
+  const reservation = useUploadReservation();
+  useEffect(() => {
+    onBusyChange?.(task.busy);
+  }, [task.busy, onBusyChange]);
   const path = `/api/v1/datasets/${dataset}`;
   async function load(page = offset) {
     setPreview(null);
@@ -129,7 +146,7 @@ export function DatasetPanel({
     return response;
   }
   return (
-    <details>
+    <details open={expanded || undefined}>
       <summary>Dataset versions, schema and preview</summary>
       {task.error && (
         <Notice>
@@ -139,7 +156,7 @@ export function DatasetPanel({
       )}
       <p role="status">
         {task.error
-          ? "Operation failed; refresh version history to check committed state"
+          ? "Operation failed. Retry with the same file to recover its reservation, or load version history to check committed state. Closing keeps server data."
           : progress}
       </p>
       <button disabled={task.busy} onClick={() => void task.run(() => load())}>
@@ -180,6 +197,37 @@ export function DatasetPanel({
               Refresh validation status
             </button>
           )}
+          {writable && v.state === "PENDING" && (
+            <button
+              disabled={task.busy || !file}
+              onClick={() =>
+                void task.run(async () => {
+                  if (
+                    !file ||
+                    file.name !== v.filename ||
+                    file.size !== v.size ||
+                    (await fileChecksum(file, () => {})) !== v.checksum
+                  )
+                    throw new Error(
+                      "Select the original file with the same name, size and checksum to resume this version.",
+                    );
+                  setProgress("Recovering existing upload reservation…");
+                  if (v.artifact_state === "PENDING")
+                    await transfer(v.id, "upload", file);
+                  await api(`${path}/versions/${v.id}/finalize`, "POST", {});
+                  await load(0);
+                  setOffset(0);
+                  reservation.complete(v.id);
+                  setProgress(
+                    "Recovered existing version. Review version history for validation status.",
+                  );
+                })
+              }
+            >
+              Resume upload version {v.sequence}
+            </button>
+          )}
+
           {v.state === "FAILED" && (
             <Notice>{String(v.result.message ?? "Validation failed")}</Notice>
           )}
@@ -304,14 +352,14 @@ export function DatasetPanel({
                 const checksum = await fileChecksum(file, (percent) =>
                   setProgress(`Computing checksum: ${percent}%`),
                 );
-                const v = await api<Version>(`${path}/uploads`, "POST", {
-                  filename: file.name,
-                  size: file.size,
+                setProgress("Reserving upload version…");
+                const v = await reservation.reserve<Version>(api, path, file, {
                   checksum,
                   format,
                 });
                 setProgress("Uploading bytes…");
-                await transfer(v.id, "upload", file);
+                if (v.artifact_state === "PENDING")
+                  await transfer(v.id, "upload", file);
                 setProgress("Verifying bytes and validating all records…");
                 const committed = await api<Version>(
                   `${path}/versions/${v.id}/finalize`,
@@ -336,9 +384,12 @@ export function DatasetPanel({
                 );
                 await load(0);
                 setOffset(0);
+                reservation.complete();
               })
               .catch(() =>
-                setProgress("Upload failed; version remains uncommitted"),
+                setProgress(
+                  "Upload outcome uncertain. Retry with the same file to recover the existing reservation, or load version history. Closing does not delete server data.",
+                ),
               );
           }}
         >

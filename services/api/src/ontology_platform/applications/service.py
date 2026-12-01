@@ -65,13 +65,13 @@ class ApplicationService(ProjectService):
     def create(self, p: Principal, project: UUID, body: CreateArtifact) -> ResourceView:
         with self.scope(p) as s:
             self.project(s, p, project, write=True)
-            self.destination(s, p, project, body.folder_id)
+            self.destination(s, p, project, body.folder_id, body.expected_folder_revision)
             row = Resource(
                 tenant_id=p.tenant_id,
                 id=uuid4(),
                 project_id=project,
                 resource_type="APPLICATION",
-                **body.model_dump(),
+                **body.model_dump(exclude={"expected_folder_revision"}),
                 created_by=p.principal_id,
                 updated_by=p.principal_id,
             )

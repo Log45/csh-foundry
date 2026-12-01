@@ -1,14 +1,19 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { BrowserSession, Client } from "@/lib/api";
 import { Field, Notice, useTask } from "@/components/ui";
 import { Sharing } from "../sharing";
-import { ResourceCreation, ResourceSharing } from "../projects";
+import { ResourceSharing } from "../projects";
 import { AssetActions } from "./asset-actions";
 import { browseFiles, writable, type BrowsePage, type FileEntry } from "./data";
-import { fileLink, useFilesNavigation } from "./navigation";
+import {
+  creationLaunchTarget,
+  fileLink,
+  useFilesNavigation,
+} from "./navigation";
 import { ResourcePin } from "../studio/state";
 import { ResourceOpener } from "./resource-opener";
+import { FilesCreation, type CreationResult } from "./creation";
 const types = [
   "DATASET",
   "ARTIFACT",
@@ -45,12 +50,20 @@ export function Files({
   manage: (id: string) => void;
 }) {
   const [nav, navigate, ready] = useFilesNavigation();
+  const scope = `${session.tenant}:${session.csrf}:${session.me?.policy_version}:${nav.scope}:${nav.project_id}:${nav.folder_id}`;
+  const liveScope = useRef<string | undefined>(scope);
+  liveScope.current = scope;
+  useEffect(() => {
+    liveScope.current = scope;
+    return () => {
+      liveScope.current = undefined;
+    };
+  }, []);
   const [result, setResult] = useState<{ query: string; page: BrowsePage }>();
   const [error, setError] = useState("");
   const [refresh, setRefresh] = useState(0);
   const [filters, setFilters] = useState(false);
-  const [newKind, setNewKind] = useState("");
-  const [folderName, setFolderName] = useState("");
+
   const task = useTask();
   const query = JSON.stringify([
     nav.scope,
@@ -64,12 +77,17 @@ export function Files({
     refresh,
   ]);
   const page = result?.query === query ? result.page : undefined;
-  const selected = page?.entries.find((e) => e.id === nav.selected);
+
   const [direct, setDirect] = useState<{
     id: string;
     entry: FileEntry;
     query: string;
   }>();
+  const selected =
+    page?.entries.find((e) => e.id === nav.selected) ??
+    (page && direct?.id === nav.selected && direct.query === query
+      ? direct.entry
+      : undefined);
   const opened =
     page?.entries.find((e) => e.id === nav.opened && e.resource) ??
     (page && direct?.id === nav.opened && direct.query === query
@@ -78,12 +96,13 @@ export function Files({
   useEffect(() => {
     let live = true;
     setDirect(undefined);
-    if (nav.opened && page && !page.entries.some((e) => e.id === nav.opened)) {
+    const target = nav.opened || nav.selected;
+    if (target && page && !page.entries.some((e) => e.id === target)) {
       void api<FileEntry>(
-        `/api/v1/studio/resources/${encodeURIComponent(nav.opened)}`,
+        `/api/v1/studio/resources/${encodeURIComponent(target)}`,
       )
         .then((entry) => {
-          if (live) setDirect({ id: nav.opened, entry, query });
+          if (live) setDirect({ id: target, entry, query });
         })
         .catch(() => {
           if (live)
@@ -95,13 +114,41 @@ export function Files({
     return () => {
       live = false;
     };
-  }, [api, nav.opened, page, query]);
-  const project = page?.project;
+  }, [api, nav.opened, nav.selected, page, query]);
+  // Keep the mounted creation session during focus refresh (including return from
+  // the native file picker). The form retains its snapshot; submission rechecks it.
+  const sameLocation =
+    result &&
+    JSON.parse(result.query).slice(0, 3).join(":") ===
+      [nav.scope, nav.project_id, nav.folder_id].join(":");
+  const project =
+    page?.project ?? (!error && sameLocation ? result.page.project : undefined);
+  const [currentFolder, setCurrentFolder] = useState<FileEntry["folder"]>();
+  useEffect(() => {
+    let live = true;
+    if (nav.scope === "folder" && nav.folder_id && project)
+      void api<NonNullable<FileEntry["folder"]>>(
+        `/api/v1/projects/${project.id}/folders/${nav.folder_id}`,
+      ).then(
+        (folder) => {
+          if (live) setCurrentFolder(folder);
+        },
+        () => {
+          if (live) setCurrentFolder(undefined);
+        },
+      );
+    return () => {
+      live = false;
+    };
+  }, [api, nav.scope, nav.folder_id, project?.id, refresh]);
   const editable =
     project?.state === "ACTIVE" &&
     ["owner", "editor"].includes(project.role) &&
     can("project:write") &&
-    nav.scope !== "shared";
+    ["project", "folder"].includes(nav.scope) &&
+    (nav.scope !== "folder" ||
+      (currentFolder?.id === nav.folder_id &&
+        currentFolder.state === "ACTIVE"));
   useEffect(() => {
     const revalidate = () => setRefresh((n) => n + 1);
     window.addEventListener("focus", revalidate);
@@ -109,20 +156,21 @@ export function Files({
   }, []);
   function reload() {
     setRefresh((n) => n + 1);
-    setNewKind("");
     navigate({ selected: "", opened: "" }, false);
   }
   useEffect(() => {
     if (!ready || nav.view === "incoming") return;
     let live = true;
-    setResult(undefined);
     setError("");
     browseFiles(api, nav)
       .then((page) => {
         if (live) setResult({ query, page });
       })
       .catch((e) => {
-        if (live) setError(e.message);
+        if (live) {
+          setResult(undefined);
+          setError(e.message);
+        }
       });
     return () => {
       live = false;
@@ -138,6 +186,60 @@ export function Files({
         folder_id: entry.id,
       });
     else navigate({ opened: entry.id, selected: entry.id }, false);
+  }
+  function creationCompleted(value: CreationResult, openEditor: boolean) {
+    setRefresh((n) => n + 1);
+    if (value.kind === "resource" && openEditor) {
+      const requestedScope = scope;
+      void task.run(async () => {
+        const launch = await api<
+          import("@/lib/api-schema").components["schemas"]["StudioLaunch"]
+        >("/api/v1/studio/open", "POST", {
+          kind: "resource",
+          id: value.resource.id,
+          mode: "edit",
+        });
+        if (liveScope.current !== requestedScope) return;
+        window.history.pushState(
+          window.history.state,
+          "",
+          creationLaunchTarget(launch),
+        );
+        window.dispatchEvent(new PopStateEvent("popstate"));
+      });
+      return;
+    }
+    if (value.kind === "project") {
+      navigate({
+        scope: "project",
+        project_id: value.project.id,
+        folder_id: "",
+        search: "",
+        resource_type: "",
+        offset: "0",
+      });
+    } else if (value.kind === "folder") {
+      navigate({
+        scope: "folder",
+        project_id: value.project,
+        folder_id: value.folder.id,
+        search: "",
+        resource_type: "",
+        offset: "0",
+      });
+    } else {
+      const resource = value.resource;
+      navigate({
+        scope: resource.folder_id ? "folder" : "project",
+        project_id: resource.project_id,
+        folder_id: resource.folder_id ?? "",
+        search: "",
+        resource_type: "",
+        offset: "0",
+        selected: resource.id,
+        opened: openEditor ? resource.id : "",
+      });
+    }
   }
   function clear() {
     navigate({ search: "", resource_type: "", sort: "name", direction: "asc" });
@@ -158,18 +260,26 @@ export function Files({
               Project settings & access
             </button>
           )}
-          {editable && (
-            <Field label="New">
-              <select
-                value={newKind}
-                onChange={(e) => setNewKind(e.target.value)}
-              >
-                <option value="">New…</option>
-                <option value="folder">Folder</option>
-                <option value="resource">Resource or upload</option>
-              </select>
-            </Field>
-          )}
+          {nav.view !== "incoming" &&
+            (editable || ["all", "projects"].includes(nav.scope)) && (
+              <FilesCreation
+                key={`${session.tenant}:${session.csrf}:${session.me?.policy_version}:${nav.scope}:${nav.project_id}:${nav.folder_id}`}
+                api={api}
+                can={can}
+                current={
+                  editable && project
+                    ? {
+                        project,
+                        folder:
+                          nav.scope === "folder"
+                            ? (currentFolder ?? null)
+                            : null,
+                      }
+                    : undefined
+                }
+                completed={creationCompleted}
+              />
+            )}
         </div>
       </header>
       <nav className="files-tabs" aria-label="Files views">
@@ -223,6 +333,12 @@ export function Files({
         </>
       ) : (
         <>
+          {task.error && (
+            <Notice>
+              {task.error}. Refresh Files and try opening the created resource
+              again.
+            </Notice>
+          )}
           <div className="files-quick">
             <button
               onClick={() =>
@@ -583,45 +699,6 @@ export function Files({
               </aside>
             )}
           </div>
-          {editable && newKind && (
-            <section className="panel" aria-label="Create in this location">
-              <button onClick={() => setNewKind("")}>Close creation</button>
-              {newKind === "resource" ? (
-                <ResourceCreation
-                  api={api}
-                  project={project!.id}
-                  folder={nav.folder_id || null}
-                  reload={reload}
-                />
-              ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void task.run(async () => {
-                      await api(
-                        `/api/v1/projects/${project!.id}/folders`,
-                        "POST",
-                        { name: folderName, parent_id: nav.folder_id || null },
-                      );
-                      setFolderName("");
-                      reload();
-                    });
-                  }}
-                >
-                  <Field label="New folder name">
-                    <input
-                      required
-                      maxLength={200}
-                      value={folderName}
-                      onChange={(e) => setFolderName(e.target.value)}
-                    />
-                  </Field>
-                  <button disabled={task.busy}>Create folder</button>
-                  {task.error && <Notice>{task.error}</Notice>}
-                </form>
-              )}
-            </section>
-          )}
           {opened?.resource && (
             <section className="panel" aria-label="Opened resource">
               <button onClick={() => navigate({ opened: "" }, false)}>

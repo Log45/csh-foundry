@@ -2381,7 +2381,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateFolder"
+                "$ref": "#/components/schemas/CreateFolderAtDestination"
               }
             }
           }
@@ -19043,6 +19043,18 @@
               }
             ],
             "title": "Folder Id"
+          },
+          "expected_folder_revision": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Folder Revision"
           }
         },
         "additionalProperties": false,
@@ -19052,7 +19064,7 @@
         ],
         "title": "CreateArtifact"
       },
-      "CreateFolder": {
+      "CreateFolderAtDestination": {
         "properties": {
           "name": {
             "type": "string",
@@ -19071,6 +19083,18 @@
               }
             ],
             "title": "Parent Id"
+          },
+          "expected_folder_revision": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Folder Revision"
           }
         },
         "additionalProperties": false,
@@ -19078,7 +19102,7 @@
         "required": [
           "name"
         ],
-        "title": "CreateFolder"
+        "title": "CreateFolderAtDestination"
       },
       "CreateProject": {
         "properties": {
@@ -22232,6 +22256,18 @@
       },
       "InitiateDataset": {
         "properties": {
+          "upload_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upload Id"
+          },
           "filename": {
             "type": "string",
             "maxLength": 200,
@@ -22279,6 +22315,18 @@
       },
       "InitiateUpload": {
         "properties": {
+          "upload_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upload Id"
+          },
           "filename": {
             "type": "string",
             "maxLength": 200,

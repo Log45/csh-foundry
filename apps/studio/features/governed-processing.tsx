@@ -1,4 +1,5 @@
 "use client";
+import { useCreationTask } from "./files/creation-task";
 import { useContext, useEffect, useState } from "react";
 import type { Client } from "@/lib/api";
 import type { components } from "@/lib/api-schema";
@@ -32,41 +33,52 @@ export function CreateGovernedPanel({
   project,
   folder,
   reload,
+  onCreated,
+  initialFamily,
 }: {
   api: Client;
   project: string;
   folder: string | null;
   reload: () => void;
+  initialFamily?: Family;
+  onCreated?: (resource: components["schemas"]["ResourceView"]) => void;
 }) {
-  const [family, setFamily] = useState<Family>("media-sets");
+  const [family, setFamily] = useState<Family>(initialFamily ?? "media-sets");
   const [name, setName] = useState("");
-  const task = useTask();
+  const task = useCreationTask();
   return (
     <form
       aria-label="Create governed processing resource"
       onSubmit={(e) => {
         e.preventDefault();
         void task.run(async () => {
-          await api(`/api/v1/projects/${project}/${family}`, "POST", {
-            name,
-            folder_id: folder,
-          });
+          const resource = await api<components["schemas"]["ResourceView"]>(
+            `/api/v1/projects/${project}/${family}`,
+            "POST",
+            {
+              name,
+              folder_id: folder,
+            },
+          );
           setName("");
-          reload();
+          if (onCreated) onCreated(resource);
+          else reload();
         });
       }}
     >
       {task.error && <Notice>{task.error}</Notice>}
-      <Field label="Processing resource type">
-        <select
-          value={family}
-          onChange={(e) => setFamily(e.target.value as Family)}
-        >
-          <option value="media-sets">Media Set</option>
-          <option value="functions">Function</option>
-          <option value="automations">Automation</option>
-        </select>
-      </Field>
+      {!initialFamily && (
+        <Field label="Processing resource type">
+          <select
+            value={family}
+            onChange={(e) => setFamily(e.target.value as Family)}
+          >
+            <option value="media-sets">Media Set</option>
+            <option value="functions">Function</option>
+            <option value="automations">Automation</option>
+          </select>
+        </Field>
+      )}
       <Field label="Processing resource name">
         <input
           value={name}

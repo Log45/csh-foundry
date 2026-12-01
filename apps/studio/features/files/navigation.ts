@@ -66,3 +66,25 @@ export function useFilesNavigation() {
   }
   return [state, navigate, ready] as const;
 }
+
+// The shared launcher deliberately uses aggregate Files. Creation keeps the
+// current canonical owning location returned by that same validated launch.
+export function creationLaunchTarget(
+  launch: import("@/lib/api-schema").components["schemas"]["StudioLaunch"],
+) {
+  const resource = launch.item.resource;
+  if (!resource || resource.id !== launch.item.id)
+    throw new Error("Created resource is unavailable");
+  const url = new URL(launch.target, window.location.origin);
+  url.searchParams.set(
+    "files_scope",
+    resource.folder_id ? "folder" : "project",
+  );
+  url.searchParams.set("files_project_id", resource.project_id);
+  if (resource.folder_id)
+    url.searchParams.set("files_folder_id", resource.folder_id);
+  else url.searchParams.delete("files_folder_id");
+  for (const key of ["files_search", "files_resource_type", "files_offset"])
+    url.searchParams.delete(key);
+  return url.pathname + url.search;
+}

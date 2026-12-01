@@ -3802,3 +3802,14 @@ Studio, additive PostgreSQL indexes/migrations, governed services, generated SDK
 frontend, tests and documentation. Preserve A/B and unrelated changes. Stop after C1; C2
 object/content enrichment and D Files creation remain deferred. No deployment, shared database
 mutation or identity-provider changes are authorized. See docs/development/global-search-c1-report.md.
+
+
+## Approved scoped task — Files creation release D (2026-12-01)
+
+The explicit user request authorizes consistent governed creation directly from Files: a typed
+creation registry and accessible New menu, bounded authorized destination selection, reuse of
+existing domain creation and upload services, stable-ID reveal/open, narrowly scoped additive
+contracts, necessary migrations, tests and documentation. Preserve existing A/B/C1 work; inspect
+the actual head (0032_global_search). Stop after D. C2 content/object-instance search, new resource
+families, lifecycle expansion, shared-environment mutation and deployment are not authorized.
+See ADR 0057 and docs/development/files-creation-d-report.md for implementation and executed checks.

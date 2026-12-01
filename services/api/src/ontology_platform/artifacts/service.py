@@ -83,13 +83,13 @@ class ArtifactService(ProjectService):
 
             resource_check(s, p, identity)
             self.project(s, p, project, write=True)
-            self.destination(s, p, project, body.folder_id)
+            self.destination(s, p, project, body.folder_id, body.expected_folder_revision)
             row = Resource(
                 tenant_id=p.tenant_id,
                 id=identity,
                 project_id=project,
                 resource_type=self.resource_kind,
-                **body.model_dump(),
+                **body.model_dump(exclude={"expected_folder_revision"}),
                 created_by=p.principal_id,
                 updated_by=p.principal_id,
             )
@@ -104,6 +104,18 @@ class ArtifactService(ProjectService):
             raise ApplicationError("upload_too_large", "Artifact exceeds upload limit", 413)
         with self.scope(p) as s:
             self.artifact(s, p, key, True)
+            if body.upload_id is not None:
+                previous = s.get(ArtifactVersion, (p.tenant_id, key, body.upload_id))
+                if previous is not None:
+                    if (
+                        previous.created_by != p.principal_id
+                        or previous.filename != body.filename
+                        or previous.size != body.size
+                        or previous.checksum != body.checksum
+                        or previous.provenance != {"source": body.source}
+                    ):
+                        raise conflict("Upload identity already reserved with different metadata")
+                    return ArtifactVersionView.model_validate(previous)
             sequence = (
                 s.scalar(
                     select(func.max(ArtifactVersion.sequence)).where(
@@ -112,7 +124,7 @@ class ArtifactService(ProjectService):
                 )
                 or 0
             )
-            version = uuid4()
+            version = body.upload_id or uuid4()
             row = ArtifactVersion(
                 tenant_id=p.tenant_id,
                 artifact_id=key,

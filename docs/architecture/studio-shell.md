@@ -33,3 +33,10 @@ creator, updated-time and pagination across reload/history. Search results use c
 services and existing validated launch contracts. See [ADR 0056](../decisions/0056-global-search.md)
 for authorization, indexing, identity, lifecycle and performance limits. Migration 0032 adds only
 one canonical resource GIN expression index; there is no search projection or query-history store.
+
+Release D adds a separate typed creation registry in `features/files/creation-registry.ts`.
+Files' New dialog and Project resource creation dispatch the same existing domain panels. Destination
+browsing uses bounded authorized Project/direct-child folder pages; root uploads require explicit
+selection. Successful creation returns stable identity for Files reveal or the existing validated
+Edit launch. Creation and reveal alone do not record recent use. Upload reservation UUID replay is
+scoped to the existing artifact/dataset version protocol. ADR 0057 documents concurrency and recovery.
