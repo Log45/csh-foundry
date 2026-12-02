@@ -40,3 +40,10 @@ browsing uses bounded authorized Project/direct-child folder pages; root uploads
 selection. Successful creation returns stable identity for Files reveal or the existing validated
 Edit launch. Creation and reveal alone do not record recent use. Upload reservation UUID replay is
 scoped to the existing artifact/dataset version protocol. ADR 0057 documents concurrency and recovery.
+
+C2 extends the same Search component with canonical Object types and a dedicated narrowed Objects
+mode. `search_ontology_id`/`search_object_type_id` preserve filters in browser history. Validated links
+carry `dataset_version` or `explorer_type`/`explorer_object`/`explorer_schema`, or Manager type/schema.
+The existing dataset/Manager/Explorer panels resolve these contexts; no parallel app is introduced.
+Focus and identity changes invalidate protected results; response generations reject stale requests,
+including A→B→A searches and opens. ADR 0058 records security, eligible fields, bounds and lifecycle.

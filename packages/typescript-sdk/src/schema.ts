@@ -7564,19 +7564,25 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "app" | "resource" | "project" | "folder";
+            kind: "app" | "resource" | "project" | "folder" | "object_type" | "object";
             /** Id */
             id: string;
             /** Project Id */
             project_id?: string | null;
+            /** Ontology Id */
+            ontology_id?: string | null;
+            /** Object Type Id */
+            object_type_id?: string | null;
+            /** Schema Version */
+            schema_version?: string | null;
+            /** Dataset Version Id */
+            dataset_version_id?: string | null;
             /**
              * Mode
              * @default view
              * @enum {string}
              */
             mode?: "view" | "edit" | "run";
-            /** Ontology Id */
-            ontology_id?: string | null;
         };
         /** SearchPage */
         SearchPage: {
@@ -7586,6 +7592,10 @@ export interface components {
             next_offset: number | null;
             /** Has More */
             has_more: boolean;
+            /** Scope Notice */
+            scope_notice?: string | null;
+            /** Explorer Target */
+            explorer_target?: string | null;
         };
         /** SearchResult */
         SearchResult: {
@@ -7593,11 +7603,19 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "app" | "resource" | "project" | "folder";
+            kind: "app" | "resource" | "project" | "folder" | "object_type" | "object";
             /** Id */
             id: string;
             /** Project Id */
             project_id?: string | null;
+            /** Ontology Id */
+            ontology_id?: string | null;
+            /** Object Type Id */
+            object_type_id?: string | null;
+            /** Schema Version */
+            schema_version?: string | null;
+            /** Dataset Version Id */
+            dataset_version_id?: string | null;
             /** Name */
             name: string;
             /** Description */
@@ -7612,11 +7630,19 @@ export interface components {
             /** Updated At */
             updated_at?: string | null;
             file?: components["schemas"]["FileEntry"] | null;
+            /** Matched Columns */
+            matched_columns?: string[];
+            /**
+             * Columns Truncated
+             * @default false
+             */
+            columns_truncated?: boolean;
         };
         /** SearchTarget */
         SearchTarget: {
             /** Target */
             target: string;
+            object_detail?: components["schemas"]["QueryObject"] | null;
         };
         /** ShareChange */
         ShareChange: {
@@ -10231,8 +10257,10 @@ export interface operations {
             query?: {
                 q?: string;
                 mode?: "quick" | "full";
-                kind?: "all" | "app" | "project" | "folder" | "resource";
+                kind?: "all" | "app" | "project" | "folder" | "resource" | "object_type" | "object";
                 resource_type?: ("ONTOLOGY_OBJECT_TYPE" | "ONTOLOGY_LINK_TYPE" | "ONTOLOGY_ACTION" | "ONTOLOGY_VERSION" | "ARTIFACT" | "DATASET" | "PIPELINE" | "MAPPING" | "MEDIA_SET" | "FUNCTION" | "AUTOMATION" | "APPLICATION") | null;
+                ontology_id?: string | null;
+                object_type_id?: string | null;
                 project_id?: string | null;
                 folder_id?: string | null;
                 creator?: string | null;

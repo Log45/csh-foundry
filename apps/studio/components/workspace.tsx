@@ -44,6 +44,7 @@ import { Brand } from "./brand";
 const navigate = () =>
   window.dispatchEvent(new Event("workspace-navigation", { cancelable: true }));
 export function Workspace() {
+  const [deepContext, setDeepContext] = useState("");
   const [tenantOffset, setTenantOffset] = useState(0);
   const [onboardingFailed, setOnboardingFailed] = useState(false);
   const [workspaceName, setWorkspaceName] = useState("");
@@ -72,6 +73,17 @@ export function Workspace() {
   useEffect(() => {
     const sync = () => {
       const params = new URLSearchParams(window.location.search);
+      setDeepContext(
+        [
+          "explorer_type",
+          "explorer_object",
+          "explorer_schema",
+          "manager_type",
+          "manager_schema",
+        ]
+          .map((k) => params.get(k) ?? "")
+          .join(":"),
+      );
       const ontology = params.get("ontology");
       if (ontology) setId(ontology);
       const view = params.get("workspace");
@@ -194,18 +206,37 @@ export function Workspace() {
     setActive(undefined);
     const selected = ontologies.find((o) => o.id === id);
     let valid = true;
-    if (selected?.active_version)
-      void api<Version>(
-        `${ontologyPath(id)}/versions/${selected.active_version}`,
-      )
+    const params = new URLSearchParams(window.location.search);
+    const deepSchema = params.get("explorer_schema");
+    const deepType = params.get("explorer_type");
+    const version =
+      selected?.active_version ||
+      (params.get("ontology") === id ? deepSchema : null);
+    if (version) {
+      const load = async () => {
+        if (deepSchema && deepType) {
+          await api("/api/v1/studio/search/open", "POST", {
+            kind: "object_type",
+            id: deepType,
+            ontology_id: id,
+            object_type_id: deepType,
+            schema_version: deepSchema,
+          });
+        }
+        return api<Version>(
+          `${ontologyPath(id)}/versions/${encodeURIComponent(version)}`,
+        );
+      };
+      void load()
         .then((v) => {
           if (valid) setActive(v);
         })
         .catch(() => {});
+    }
     return () => {
       valid = false;
     };
-  }, [id, ontologies, api]);
+  }, [id, ontologies, api, deepContext]);
   const studio = useStudio(api, projectScope, !!session?.tenant && !expired);
   const [pendingTheme, setPendingTheme] = useState<{
     theme: "light" | "dark";
@@ -715,7 +746,7 @@ export function Workspace() {
           ].includes(tab) &&
             id &&
             session.tenant && (
-              <div key={`${session.tenant}-${id}-${tab}`}>
+              <div key={`${projectScope}-${id}-${tab}-${deepContext}`}>
                 {tab === "manager" && can("schema:read") && (
                   <Manager
                     api={api}

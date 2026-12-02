@@ -1,0 +1,318 @@
+Validation Report
+Conforms: False
+Results (45):
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-013
+	Value Node: Literal("OPEN", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("OPEN", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-005
+	Value Node: Literal("OPEN", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("OPEN", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-004
+	Value Node: Literal("CANCELLED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("CANCELLED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-006
+	Value Node: Literal("IN_PROGRESS", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("IN_PROGRESS", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-007
+	Value Node: Literal("COMPLETED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("COMPLETED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-015
+	Value Node: Literal("COMPLETED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("COMPLETED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-019
+	Value Node: Literal("COMPLETED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("COMPLETED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-020
+	Value Node: Literal("CANCELLED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("CANCELLED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-025
+	Value Node: Literal("OPEN", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("OPEN", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-021
+	Value Node: Literal("OPEN", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("OPEN", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-014
+	Value Node: Literal("IN_PROGRESS", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("IN_PROGRESS", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-009
+	Value Node: Literal("OPEN", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("OPEN", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-016
+	Value Node: Literal("CANCELLED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("CANCELLED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-018
+	Value Node: Literal("IN_PROGRESS", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("IN_PROGRESS", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-008
+	Value Node: Literal("CANCELLED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("CANCELLED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-023
+	Value Node: Literal("COMPLETED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("COMPLETED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-012
+	Value Node: Literal("CANCELLED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("CANCELLED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-001
+	Value Node: Literal("OPEN", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("OPEN", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-024
+	Value Node: Literal("CANCELLED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("CANCELLED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-022
+	Value Node: Literal("IN_PROGRESS", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("IN_PROGRESS", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-003
+	Value Node: Literal("COMPLETED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("COMPLETED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-010
+	Value Node: Literal("IN_PROGRESS", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("IN_PROGRESS", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-017
+	Value Node: Literal("OPEN", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("OPEN", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-011
+	Value Node: Literal("COMPLETED", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("COMPLETED", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("OPEN") Literal("IN_PROGRESS") Literal("COMPLETED") Literal("CANCELLED") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :taskStatus ]
+	Focus Node: :TASK-002
+	Value Node: Literal("IN_PROGRESS", datatype=xsd:string)
+	Result Path: :taskStatus
+	Message: Value Literal("IN_PROGRESS", datatype=xsd:string) not in list ['Literal("CANCELLED")', 'Literal("IN_PROGRESS")', 'Literal("OPEN")', 'Literal("COMPLETED")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-019
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-009
+	Value Node: Literal("STOPPED", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("STOPPED", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-012
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-018
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-017
+	Value Node: Literal("CRITICAL", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("CRITICAL", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-016
+	Value Node: Literal("MAINTENANCE", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("MAINTENANCE", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-007
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-014
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-020
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-002
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-004
+	Value Node: Literal("MAINTENANCE", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("MAINTENANCE", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-011
+	Value Node: Literal("CRITICAL", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("CRITICAL", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-008
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-005
+	Value Node: Literal("CRITICAL", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("CRITICAL", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-003
+	Value Node: Literal("STOPPED", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("STOPPED", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-006
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-001
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-015
+	Value Node: Literal("STOPPED", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("STOPPED", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-013
+	Value Node: Literal("RUNNING", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("RUNNING", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:in ( Literal("RUNNING") Literal("STOPPED") Literal("MAINTENANCE") Literal("CRITICAL") ) ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :operationalStatus ]
+	Focus Node: :MCH-010
+	Value Node: Literal("MAINTENANCE", datatype=xsd:string)
+	Result Path: :operationalStatus
+	Message: Value Literal("MAINTENANCE", datatype=xsd:string) not in list ['Literal("CRITICAL")', 'Literal("STOPPED")', 'Literal("RUNNING")', 'Literal("MAINTENANCE")']

@@ -3638,7 +3638,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "maxLength": 200,
+              "maxLength": 8192,
               "default": "",
               "title": "Q"
             }
@@ -3667,7 +3667,9 @@
                 "app",
                 "project",
                 "folder",
-                "resource"
+                "resource",
+                "object_type",
+                "object"
               ],
               "type": "string",
               "default": "all",
@@ -3702,6 +3704,42 @@
                 }
               ],
               "title": "Resource Type"
+            }
+          },
+          {
+            "name": "ontology_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ontology Id"
+            }
+          },
+          {
+            "name": "object_type_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Object Type Id"
             }
           },
           {
@@ -26500,13 +26538,14 @@
               "app",
               "resource",
               "project",
-              "folder"
+              "folder",
+              "object_type",
+              "object"
             ],
             "title": "Kind"
           },
           "id": {
             "type": "string",
-            "maxLength": 200,
             "minLength": 1,
             "title": "Id"
           },
@@ -26522,16 +26561,6 @@
             ],
             "title": "Project Id"
           },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "view",
-              "edit",
-              "run"
-            ],
-            "title": "Mode",
-            "default": "view"
-          },
           "ontology_id": {
             "anyOf": [
               {
@@ -26543,6 +26572,54 @@
               }
             ],
             "title": "Ontology Id"
+          },
+          "object_type_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Object Type Id"
+          },
+          "schema_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Version"
+          },
+          "dataset_version_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Version Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "view",
+              "edit",
+              "run"
+            ],
+            "title": "Mode",
+            "default": "view"
           }
         },
         "additionalProperties": false,
@@ -26576,6 +26653,28 @@
           "has_more": {
             "type": "boolean",
             "title": "Has More"
+          },
+          "scope_notice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scope Notice"
+          },
+          "explorer_target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explorer Target"
           }
         },
         "additionalProperties": false,
@@ -26595,13 +26694,14 @@
               "app",
               "resource",
               "project",
-              "folder"
+              "folder",
+              "object_type",
+              "object"
             ],
             "title": "Kind"
           },
           "id": {
             "type": "string",
-            "maxLength": 200,
             "minLength": 1,
             "title": "Id"
           },
@@ -26616,6 +26716,56 @@
               }
             ],
             "title": "Project Id"
+          },
+          "ontology_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ontology Id"
+          },
+          "object_type_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Object Type Id"
+          },
+          "schema_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Version"
+          },
+          "dataset_version_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Version Id"
           },
           "name": {
             "type": "string",
@@ -26655,6 +26805,18 @@
                 "type": "null"
               }
             ]
+          },
+          "matched_columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Matched Columns"
+          },
+          "columns_truncated": {
+            "type": "boolean",
+            "title": "Columns Truncated",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -26673,6 +26835,16 @@
           "target": {
             "type": "string",
             "title": "Target"
+          },
+          "object_detail": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QueryObject"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,

@@ -77,8 +77,10 @@ function useOpen(
   const studio = useStudioContext();
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
-  const current = useRef(scope);
-  current.current = scope;
+  const generation = useRef({ scope, api, value: 0 });
+  if (generation.current.scope !== scope || generation.current.api !== api) {
+    generation.current = { scope, api, value: generation.current.value + 1 };
+  }
   useEffect(() => {
     setFailed(false);
     setBusy(false);
@@ -87,6 +89,7 @@ function useOpen(
     if (busy) return;
     setBusy(true);
     setFailed(false);
+    const token = generation.current;
     try {
       const result = await api<components["schemas"]["SearchTarget"]>(
         `${base}/open`,
@@ -96,20 +99,23 @@ function useOpen(
           id: item.id,
           project_id: item.project_id,
           mode,
-          ontology_id: ontology || undefined,
+          ontology_id: item.ontology_id ?? (ontology || undefined),
+          object_type_id: item.object_type_id ?? undefined,
+          schema_version: item.schema_version ?? undefined,
+          dataset_version_id: item.dataset_version_id ?? undefined,
         },
       );
-      if (current.current === scope) {
+      if (generation.current === token) {
         void studio?.refresh().catch(() => {});
         navigate(result.target);
       }
     } catch {
-      if (current.current === scope) {
+      if (generation.current === token) {
         setFailed(true);
         invalidate();
       }
     } finally {
-      if (current.current === scope) setBusy(false);
+      if (generation.current === token) setBusy(false);
     }
   }
   return { open, busy, failed };
@@ -155,6 +161,7 @@ export function Quicksearch(props: Props) {
   const launch = useOpen(
     {
       ...props,
+      scope: `${props.scope}:${visible}`,
       navigate: (target) => {
         close();
         props.navigate(target);
@@ -276,7 +283,7 @@ export function Quicksearch(props: Props) {
             role="option"
             id={`quick-result-${i}`}
             aria-selected={selected === i}
-            key={`${item.kind}:${item.id}:${item.project_id ?? ""}`}
+            key={`${item.kind}:${item.id}:${item.project_id ?? ""}:${item.ontology_id ?? ""}:${item.object_type_id ?? ""}`}
           >
             <button
               disabled={launch.busy}
@@ -312,6 +319,8 @@ const keys = [
   "creator",
   "updated_after",
   "offset",
+  "ontology_id",
+  "object_type_id",
 ] as const;
 function read() {
   const url = new URLSearchParams(window.location.search);
@@ -353,7 +362,7 @@ export function Search(props: Props) {
       {label}
       <input
         type={type}
-        maxLength={200}
+        maxLength={key === "q" && draft.kind === "object" ? 8192 : 200}
         value={draft[key] ?? ""}
         onChange={(e) => setDraft({ ...draft, [key]: e.target.value })}
       />
@@ -382,6 +391,8 @@ export function Search(props: Props) {
                 ["project", "Projects"],
                 ["folder", "Folders"],
                 ["resource", "Resources"],
+                ["object_type", "Object types"],
+                ["object", "Objects"],
               ].map(([value, label]) => (
                 <option key={value} value={value}>
                   {label}
@@ -418,6 +429,8 @@ export function Search(props: Props) {
               ))}
             </select>
           </label>
+          {field("ontology_id", "Ontology ID (required for Objects)")}
+          {field("object_type_id", "Object type ID (required for Objects)")}
           {field("project_id", "Project ID")}
           {field("folder_id", "Folder ID")}
           {field("creator", "Creator ID")}
@@ -434,11 +447,55 @@ export function Search(props: Props) {
           This result is unavailable. Results have been refreshed.
         </p>
       )}
+      {search.page?.scope_notice && (
+        <p role="status">{search.page.scope_notice}</p>
+      )}
+      {search.page?.explorer_target && (
+        <button onClick={() => props.navigate(search.page!.explorer_target!)}>
+          Continue in Object Explorer
+        </button>
+      )}
+      <p>
+        The All category includes apps, resources, dataset columns and active
+        object types. Choose Objects and narrow by ontology and type to search
+        instances.
+      </p>
       <ul className="search-results">
         {search.page?.results.map((item) => (
-          <li key={`${item.kind}:${item.id}:${item.project_id ?? ""}`}>
+          <li
+            key={`${item.kind}:${item.id}:${item.project_id ?? ""}:${item.ontology_id ?? ""}:${item.object_type_id ?? ""}`}
+          >
             <Label item={item} />
             <p>{item.description}</p>
+            {item.ontology_id && (
+              <p>
+                {item.ontology_id} / {item.object_type_id} · schema{" "}
+                {item.schema_version}
+              </p>
+            )}
+            {item.dataset_version_id && (
+              <p>Dataset version {item.dataset_version_id}</p>
+            )}
+            {!!item.matched_columns?.length && (
+              <p>
+                Matching columns: {item.matched_columns.join(", ")}
+                {item.columns_truncated ? " (more columns match)" : ""}
+              </p>
+            )}
+            {item.kind === "object_type" && (
+              <button
+                onClick={() =>
+                  navigate({
+                    kind: "object",
+                    ontology_id: item.ontology_id!,
+                    object_type_id: item.object_type_id!,
+                    q: params.q ?? "",
+                  })
+                }
+              >
+                Search objects of this type
+              </button>
+            )}
             {!!item.file?.location.length && (
               <p>{item.file.location.map((p) => p.name).join(" / ")}</p>
             )}

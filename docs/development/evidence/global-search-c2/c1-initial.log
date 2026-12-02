@@ -1,0 +1,77 @@
+..F....F.                                                                [100%]
+=================================== FAILURES ===================================
+____________ test_visibility_before_paging_sharing_paths_and_scopes ____________
+
+security = (World(engine=Engine(postgresql+psycopg://log@127.0.0.1:55489/postgres), sessions=sessionmaker(class_='Session', bind=...legation_ontology=None, delegation_kind=None), <ontology_platform.objects.service.ObjectService object at 0x11879f980>)
+
+    def test_visibility_before_paging_sharing_paths_and_scopes(security):  # noqa: F811
+        w, auth, admin_service, owner, reader, _ = security
+        grant_projects(admin_service, owner, reader)
+        svc = StudioService(w.sessions, auth)
+        projects = ProjectService(w.sessions, auth)
+        p = project(projects, reader)
+        projects.member(
+            reader,
+            p.id,
+            MemberChange(principal_id=owner.principal_id, role="viewer", expected_revision=1),
+        )
+        apps = ApplicationService(w.sessions, auth)
+        private = project(projects, owner, "Hidden Project")
+        shared = resource(projects, owner, private.id, name="Shared turbine")
+        for i in range(26):
+            apps.create(owner, private.id, CreateArtifact(name=f"Turbine private {i}"))
+        assert not search(svc, reader, SearchQuery(q="turbine")).results
+        shared = projects.share(
+            owner, shared.id, ShareChange(project_id=p.id, enabled=True, expected_revision=1)
+        )
+        page = search(svc, reader, SearchQuery(q="turbine", limit=1))
+>       assert [r.id for r in page.results] == [str(shared.id)] and not page.has_more
+E       AssertionError: assert ([] == ['695471d0-6c...6d7cd3bba4be']
+E         
+E         Right contains one more item: '695471d0-6cfd-4c89-8b65-6d7cd3bba4be'
+E         Use -v to get more diff)
+
+services/api/tests/test_global_search.py:112: AssertionError
+_____________ test_selected_tenant_and_revoked_project_membership ______________
+
+security = (World(engine=Engine(postgresql+psycopg://log@127.0.0.1:55489/postgres), sessions=sessionmaker(class_='Session', bind=...legation_ontology=None, delegation_kind=None), <ontology_platform.objects.service.ObjectService object at 0x11a4ed490>)
+
+    def test_selected_tenant_and_revoked_project_membership(security):  # noqa: F811
+        from ontology_platform.security.bootstrap import bootstrap
+        from test_security_platform import ISSUER
+    
+        w, auth, admin_service, admin, reader, _ = security
+        grant_projects(admin_service, admin, reader)
+        svc = StudioService(w.sessions, auth)
+        projects = ProjectService(w.sessions, auth)
+        p = project(projects, admin)
+        r = resource(projects, admin, p.id, name="Isolated catalog")
+        projects.member(
+            admin,
+            p.id,
+            MemberChange(principal_id=reader.principal_id, role="viewer", expected_revision=1),
+        )
+        svc.favorite(reader, StudioFavoriteChange(kind="resource", id=str(r.id), enabled=True))
+>       assert search(svc, reader, SearchQuery(q="Isolated")).results[0].id == str(r.id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+services/api/tests/test_global_search.py:310: IndexError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED services/api/tests/test_global_search.py::test_visibility_before_paging_sharing_paths_and_scopes
+FAILED services/api/tests/test_global_search.py::test_selected_tenant_and_revoked_project_membership
+2 failed, 7 passed, 3 warnings in 7.05s

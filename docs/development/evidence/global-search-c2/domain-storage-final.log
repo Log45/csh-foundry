@@ -1,0 +1,371 @@
+PASS disabled Compose profile requires no MinIO services
+ Network phase12-b468f98413d3_default  Creating
+ Network phase12-b468f98413d3_default  Created
+ Volume "phase12-b468f98413d3_minio-data"  Creating
+ Volume "phase12-b468f98413d3_minio-data"  Created
+ Container phase12-b468f98413d3-minio-1  Creating
+ minio The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested 
+ Container phase12-b468f98413d3-minio-1  Created
+ Container phase12-b468f98413d3-minio-1  Starting
+ Container phase12-b468f98413d3-minio-1  Started
+ Container phase12-b468f98413d3-minio-1  Waiting
+ Container phase12-b468f98413d3-minio-1  Healthy
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+ Container phase12-b468f98413d3-minio-1  Restarting
+ Container phase12-b468f98413d3-minio-1  Started
+ Container phase12-b468f98413d3-minio-1  Running
+ Container phase12-b468f98413d3-minio-1  Waiting
+ Container phase12-b468f98413d3-minio-1  Healthy
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+PASS MinIO initialization repeated and bytes retained after restart
+============================= test session starts ==============================
+platform darwin -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/log/Documents/code/csh-foundry
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collected 144 items
+
+services/api/tests/test_artifacts.py ..............                      [  9%]
+services/api/tests/test_datasets.py ...........................FFF...FF. [ 34%]
+F                                                                        [ 35%]
+services/api/tests/test_global_search_c2.py ....F..F                     [ 40%]
+services/api/tests/test_files_creation.py F....                          [ 44%]
+services/api/tests/test_media_functions_automations.py ................. [ 56%]
+.......................                                                  [ 72%]
+services/api/tests/test_pipeline_graphs.py ..............                [ 81%]
+services/api/tests/test_applications.py ..........................       [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_real_upload_formats[ndjson] _______________________
+services/api/src/ontology_platform/artifacts/s3.py:180: in abort_pending
+    for page in pager.paginate(Bucket=self.settings.bucket, Prefix=str(key)):
+.venv/lib/python3.12/site-packages/botocore/paginate.py:272: in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/paginate.py:360: in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:1094: in _make_api_call
+    raise error_class(parsed_response, operation_name)
+E   botocore.exceptions.ClientError: An error occurred (RequestTimeTooSkewed) when calling the ListMultipartUploads operation: The difference between the request time and the server's time is too large.
+
+The above exception was the direct cause of the following exception:
+services/api/tests/test_datasets.py:272: in test_real_upload_formats
+    v = commit(s, p, d.id, content, format)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/tests/test_datasets.py:60: in commit
+    s.upload(p, key, v.id, io.BytesIO(data), len(data), v.checksum)
+services/api/src/ontology_platform/datasets/service.py:54: in upload
+    return super().upload(p, key, version, source, size, checksum)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/ontology_platform/artifacts/service.py:168: in upload
+    self.storage().abort_pending(obj)
+services/api/src/ontology_platform/artifacts/s3.py:187: in abort_pending
+    raise translate(exc) from exc
+E   ontology_platform.artifacts.storage.StorageError: Artifact storage permanent
+______________________ test_real_upload_formats[parquet] _______________________
+services/api/src/ontology_platform/artifacts/s3.py:180: in abort_pending
+    for page in pager.paginate(Bucket=self.settings.bucket, Prefix=str(key)):
+.venv/lib/python3.12/site-packages/botocore/paginate.py:272: in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/paginate.py:360: in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:1094: in _make_api_call
+    raise error_class(parsed_response, operation_name)
+E   botocore.exceptions.ClientError: An error occurred (RequestTimeTooSkewed) when calling the ListMultipartUploads operation: The difference between the request time and the server's time is too large.
+
+The above exception was the direct cause of the following exception:
+services/api/tests/test_datasets.py:272: in test_real_upload_formats
+    v = commit(s, p, d.id, content, format)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/tests/test_datasets.py:60: in commit
+    s.upload(p, key, v.id, io.BytesIO(data), len(data), v.checksum)
+services/api/src/ontology_platform/datasets/service.py:54: in upload
+    return super().upload(p, key, version, source, size, checksum)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/ontology_platform/artifacts/service.py:168: in upload
+    self.storage().abort_pending(obj)
+services/api/src/ontology_platform/artifacts/s3.py:187: in abort_pending
+    raise translate(exc) from exc
+E   ontology_platform.artifacts.storage.StorageError: Artifact storage permanent
+___________ test_publication_rollback_retry_and_concurrent_finalize ____________
+services/api/src/ontology_platform/artifacts/s3.py:180: in abort_pending
+    for page in pager.paginate(Bucket=self.settings.bucket, Prefix=str(key)):
+.venv/lib/python3.12/site-packages/botocore/paginate.py:272: in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/paginate.py:360: in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:1094: in _make_api_call
+    raise error_class(parsed_response, operation_name)
+E   botocore.exceptions.ClientError: An error occurred (RequestTimeTooSkewed) when calling the ListMultipartUploads operation: The difference between the request time and the server's time is too large.
+
+The above exception was the direct cause of the following exception:
+services/api/tests/test_datasets.py:284: in test_publication_rollback_retry_and_concurrent_finalize
+    s.upload(p, d.id, v.id, io.BytesIO(data), len(data), v.checksum)
+services/api/src/ontology_platform/datasets/service.py:54: in upload
+    return super().upload(p, key, version, source, size, checksum)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/ontology_platform/artifacts/service.py:168: in upload
+    self.storage().abort_pending(obj)
+services/api/src/ontology_platform/artifacts/s3.py:187: in abort_pending
+    raise translate(exc) from exc
+E   ontology_platform.artifacts.storage.StorageError: Artifact storage permanent
+______________________ test_preview_never_reopens_storage ______________________
+services/api/src/ontology_platform/artifacts/s3.py:180: in abort_pending
+    for page in pager.paginate(Bucket=self.settings.bucket, Prefix=str(key)):
+.venv/lib/python3.12/site-packages/botocore/paginate.py:272: in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/paginate.py:360: in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:1094: in _make_api_call
+    raise error_class(parsed_response, operation_name)
+E   botocore.exceptions.ClientError: An error occurred (RequestTimeTooSkewed) when calling the ListMultipartUploads operation: The difference between the request time and the server's time is too large.
+
+The above exception was the direct cause of the following exception:
+services/api/tests/test_datasets.py:386: in test_preview_never_reopens_storage
+    v = commit(s, p, d.id)
+        ^^^^^^^^^^^^^^^^^^
+services/api/tests/test_datasets.py:60: in commit
+    s.upload(p, key, v.id, io.BytesIO(data), len(data), v.checksum)
+services/api/src/ontology_platform/datasets/service.py:54: in upload
+    return super().upload(p, key, version, source, size, checksum)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/ontology_platform/artifacts/service.py:168: in upload
+    self.storage().abort_pending(obj)
+services/api/src/ontology_platform/artifacts/s3.py:187: in abort_pending
+    raise translate(exc) from exc
+E   ontology_platform.artifacts.storage.StorageError: Artifact storage permanent
+____________ test_upgrade_from_phase12_retains_committed_artifacts _____________
+services/api/src/ontology_platform/artifacts/s3.py:180: in abort_pending
+    for page in pager.paginate(Bucket=self.settings.bucket, Prefix=str(key)):
+.venv/lib/python3.12/site-packages/botocore/paginate.py:272: in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/paginate.py:360: in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:1094: in _make_api_call
+    raise error_class(parsed_response, operation_name)
+E   botocore.exceptions.ClientError: An error occurred (RequestTimeTooSkewed) when calling the ListMultipartUploads operation: The difference between the request time and the server's time is too large.
+
+The above exception was the direct cause of the following exception:
+services/api/tests/test_datasets.py:406: in test_upgrade_from_phase12_retains_committed_artifacts
+    version = commit_artifact(s, p, resource.id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/tests/test_artifacts.py:57: in commit
+    s.upload(p, key, v.id, io.BytesIO(data), len(data), v.checksum)
+services/api/src/ontology_platform/artifacts/service.py:168: in upload
+    self.storage().abort_pending(obj)
+services/api/src/ontology_platform/artifacts/s3.py:187: in abort_pending
+    raise translate(exc) from exc
+E   ontology_platform.artifacts.storage.StorageError: Artifact storage permanent
+__________________ test_dataset_api_streams_over_one_megabyte __________________
+services/api/tests/test_datasets.py:451: in test_dataset_api_streams_over_one_megabyte
+    assert client.put(path + "/content", content=data).status_code == 200
+E   AssertionError: assert 503 == 200
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+E    +    where <Response [503 Service Unavailable]> = put(('/api/v1/datasets/ff74f4f3-e808-4438-a290-7dcb9f3bbbb8/versions/fe3b3902-bcc8-4317-bc19-8f6e0e7a201d' + '/content'), content=b'a\nlong string value\nlong string value\nlong string value\nlong string value\nlong string value\nlong string value\...ue\nlong string value\nlong string value\nlong string value\nlong string value\nlong string value\nlong string value\n')
+E    +      where put = <starlette.testclient.TestClient object at 0x151bdf260>.put
+__________ test_dataset_schema_replacement_pending_failed_and_archive __________
+services/api/src/ontology_platform/artifacts/s3.py:180: in abort_pending
+    for page in pager.paginate(Bucket=self.settings.bucket, Prefix=str(key)):
+.venv/lib/python3.12/site-packages/botocore/paginate.py:272: in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/paginate.py:360: in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:1094: in _make_api_call
+    raise error_class(parsed_response, operation_name)
+E   botocore.exceptions.ClientError: An error occurred (RequestTimeTooSkewed) when calling the ListMultipartUploads operation: The difference between the request time and the server's time is too large.
+
+The above exception was the direct cause of the following exception:
+services/api/tests/test_global_search_c2.py:228: in test_dataset_schema_replacement_pending_failed_and_archive
+    v1 = commit(ds, w.actor, item.id, b"temperatureOld,temperatureOther\n1,2\n")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/tests/test_datasets.py:60: in commit
+    s.upload(p, key, v.id, io.BytesIO(data), len(data), v.checksum)
+services/api/src/ontology_platform/datasets/service.py:54: in upload
+    return super().upload(p, key, version, source, size, checksum)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/ontology_platform/artifacts/service.py:168: in upload
+    self.storage().abort_pending(obj)
+services/api/src/ontology_platform/artifacts/s3.py:187: in abort_pending
+    raise translate(exc) from exc
+E   ontology_platform.artifacts.storage.StorageError: Artifact storage permanent
+______________ test_bounded_columns_metadata_only_and_visibility _______________
+services/api/src/ontology_platform/artifacts/s3.py:180: in abort_pending
+    for page in pager.paginate(Bucket=self.settings.bucket, Prefix=str(key)):
+.venv/lib/python3.12/site-packages/botocore/paginate.py:272: in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/paginate.py:360: in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:1094: in _make_api_call
+    raise error_class(parsed_response, operation_name)
+E   botocore.exceptions.ClientError: An error occurred (RequestTimeTooSkewed) when calling the ListMultipartUploads operation: The difference between the request time and the server's time is too large.
+
+The above exception was the direct cause of the following exception:
+services/api/tests/test_global_search_c2.py:339: in test_bounded_columns_metadata_only_and_visibility
+    commit(
+services/api/tests/test_datasets.py:60: in commit
+    s.upload(p, key, v.id, io.BytesIO(data), len(data), v.checksum)
+services/api/src/ontology_platform/datasets/service.py:54: in upload
+    return super().upload(p, key, version, source, size, checksum)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/ontology_platform/artifacts/service.py:168: in upload
+    self.storage().abort_pending(obj)
+services/api/src/ontology_platform/artifacts/s3.py:187: in abort_pending
+    raise translate(exc) from exc
+E   ontology_platform.artifacts.storage.StorageError: Artifact storage permanent
+_ test_reservation_replay_concurrency_and_committed_recovery[ArtifactService] __
+services/api/src/ontology_platform/artifacts/s3.py:180: in abort_pending
+    for page in pager.paginate(Bucket=self.settings.bucket, Prefix=str(key)):
+.venv/lib/python3.12/site-packages/botocore/paginate.py:272: in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/paginate.py:360: in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/botocore/client.py:1094: in _make_api_call
+    raise error_class(parsed_response, operation_name)
+E   botocore.exceptions.ClientError: An error occurred (RequestTimeTooSkewed) when calling the ListMultipartUploads operation: The difference between the request time and the server's time is too large.
+
+The above exception was the direct cause of the following exception:
+services/api/tests/test_files_creation.py:68: in test_reservation_replay_concurrency_and_committed_recovery
+    svc.upload(actor, resource.id, version.id, io.BytesIO(data), len(data), version.checksum)
+services/api/src/ontology_platform/artifacts/service.py:168: in upload
+    self.storage().abort_pending(obj)
+services/api/src/ontology_platform/artifacts/s3.py:187: in abort_pending
+    raise translate(exc) from exc
+E   ontology_platform.artifacts.storage.StorageError: Artifact storage permanent
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED services/api/tests/test_datasets.py::test_real_upload_formats[ndjson]
+FAILED services/api/tests/test_datasets.py::test_real_upload_formats[parquet]
+FAILED services/api/tests/test_datasets.py::test_publication_rollback_retry_and_concurrent_finalize
+FAILED services/api/tests/test_datasets.py::test_preview_never_reopens_storage
+FAILED services/api/tests/test_datasets.py::test_upgrade_from_phase12_retains_committed_artifacts
+FAILED services/api/tests/test_datasets.py::test_dataset_api_streams_over_one_megabyte
+FAILED services/api/tests/test_global_search_c2.py::test_dataset_schema_replacement_pending_failed_and_archive
+FAILED services/api/tests/test_global_search_c2.py::test_bounded_columns_metadata_only_and_visibility
+FAILED services/api/tests/test_files_creation.py::test_reservation_replay_concurrency_and_committed_recovery[ArtifactService]
+============= 9 failed, 135 passed, 3 warnings in 83.06s (0:01:23) =============
+ Container phase12-b468f98413d3-minio-1  Stopping
+ Container phase12-b468f98413d3-minio-1  Stopped
+ Container phase12-b468f98413d3-minio-1  Removing
+ Container phase12-b468f98413d3-minio-1  Removed
+ Volume phase12-b468f98413d3_minio-data  Removing
+ Network phase12-b468f98413d3_default  Removing
+ Volume phase12-b468f98413d3_minio-data  Removed
+ Network phase12-b468f98413d3_default  Removed
+Traceback (most recent call last):
+  File "/Users/log/Documents/code/csh-foundry/scripts/validate_phase12.py", line 118, in <module>
+    run(
+  File "/Users/log/Documents/code/csh-foundry/scripts/validate_phase12.py", line 74, in run
+    subprocess.run(list(cmd), cwd=root, env=env, check=True)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['uv', 'run', 'pytest', 'services/api/tests/test_artifacts.py', 'services/api/tests/test_datasets.py', 'services/api/tests/test_global_search_c2.py', 'services/api/tests/test_files_creation.py', 'services/api/tests/test_media_functions_automations.py', 'services/api/tests/test_pipeline_graphs.py', 'services/api/tests/test_applications.py', '-ra', '--tb=short']' returned non-zero exit status 1.

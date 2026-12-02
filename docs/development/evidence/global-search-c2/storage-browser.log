@@ -1,0 +1,168 @@
+PASS disabled Compose profile requires no MinIO services
+ Network phase12-9ba5130bd4bd_default  Creating
+ Network phase12-9ba5130bd4bd_default  Created
+ Volume "phase12-9ba5130bd4bd_minio-data"  Creating
+ Volume "phase12-9ba5130bd4bd_minio-data"  Created
+ Container phase12-9ba5130bd4bd-minio-1  Creating
+ minio The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested 
+ Container phase12-9ba5130bd4bd-minio-1  Created
+ Container phase12-9ba5130bd4bd-minio-1  Starting
+ Container phase12-9ba5130bd4bd-minio-1  Started
+ Container phase12-9ba5130bd4bd-minio-1  Waiting
+ Container phase12-9ba5130bd4bd-minio-1  Healthy
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+ Container phase12-9ba5130bd4bd-minio-1  Restarting
+ Container phase12-9ba5130bd4bd-minio-1  Started
+ Container phase12-9ba5130bd4bd-minio-1  Running
+ Container phase12-9ba5130bd4bd-minio-1  Waiting
+ Container phase12-9ba5130bd4bd-minio-1  Healthy
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+PASS MinIO initialization repeated and bytes retained after restart
+============================= test session starts ==============================
+platform darwin -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/log/Documents/code/csh-foundry
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collected 64 items
+
+services/api/tests/test_artifacts.py ..............                      [ 21%]
+services/api/tests/test_datasets.py .................................... [ 78%]
+.                                                                        [ 79%]
+services/api/tests/test_global_search_c2.py ........                     [ 92%]
+services/api/tests/test_files_creation.py .....                          [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 64 passed, 3 warnings in 44.79s ========================
+
+> @foundry/studio@0.8.0 test:e2e
+> playwright test search-c2.spec.ts search.spec.ts files-creation.spec.ts files.spec.ts studio-shell.spec.ts theme.spec.ts application-security.spec.ts
+
+
+Running 14 tests using 1 worker
+
+(node:82292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/application-security.spec.ts:25:1 › another signed-in principal cannot borrow application, object or action authority (2.6s)
+  ✓   2 tests/e2e/files-creation.spec.ts:33:1 › Release D creates governed resources from Files and recovers immutable uploads (8.4s)
+  ✓   3 tests/e2e/files-creation.spec.ts:214:1 › Release D denies read-only creation and clears revoked destinations (1.9s)
+  ✓   4 tests/e2e/files.spec.ts:32:1 › Files manufacturing navigation, history, details, actions and responsive layout (4.1s)
+  ✓   5 tests/e2e/files.spec.ts:165:1 › Files creation, governed share, lazy move, conflicts and archive (5.3s)
+  ✘   6 tests/e2e/search-c2.spec.ts:28:1 › C2 type discovery, narrowed objects, opaque identity reload and deletion (800ms)
+(node:82744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 tests/e2e/search-c2.spec.ts:121:1 › C2 uploaded dataset columns open the searched immutable version (6.8s)
+  ✘   8 tests/e2e/search.spec.ts:3:1 › global search keyboard, history, opening, themes and responsive layout (7.2s)
+(node:83042) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 tests/e2e/search.spec.ts:108:1 › search lifecycle, direct resource opening, revocation, tenant switching and logout (6.5s)
+  ✓  10 tests/e2e/studio-shell.spec.ts:27:1 › Studio Home, app library, favorites, persisted settings and navigation history (3.0s)
+  ✓  11 tests/e2e/studio-shell.spec.ts:144:1 › resource favorites survive move/rename, reopen by ID, and hide archived metadata (2.0s)
+  ✓  12 tests/e2e/studio-shell.spec.ts:221:1 › revocation removes favorite metadata and logout clears navigation (2.3s)
+  ✓  13 tests/e2e/theme.spec.ts:4:1 › top toggle persists a shared Studio and Files palette (2.2s)
+  ✓  14 tests/e2e/theme.spec.ts:134:1 › theme is available before sign-in and ignores invalid preference cookies (537ms)
+
+
+  1) tests/e2e/search-c2.spec.ts:28:1 › C2 type discovery, narrowed objects, opaque identity reload and deletion 
+
+    Error: page.evaluate: Error: {"error":{"code":"schema_inactive"}}
+        at eval (eval at evaluate (:370:30), <anonymous>:20:29)
+        at async <anonymous>:396:30
+        at eval (eval at evaluate (:370:30), <anonymous>:20:29)
+        at async <anonymous>:396:30
+        at call (/Users/log/Documents/code/csh-foundry/apps/studio/tests/e2e/search-c2.spec.ts:5:15)
+        at /Users/log/Documents/code/csh-foundry/apps/studio/tests/e2e/search-c2.spec.ts:33:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/search-c2-C2-type-discover-f922e-dentity-reload-and-deletion/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/search-c2-C2-type-discover-f922e-dentity-reload-and-deletion/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/search-c2-C2-type-discover-f922e-dentity-reload-and-deletion/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/search-c2-C2-type-discover-f922e-dentity-reload-and-deletion/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/e2e/search.spec.ts:3:1 › global search keyboard, history, opening, themes and responsive layout 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'Search', exact: true }).getByText('No matching results.')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'Search', exact: true }).getByText('No matching results.') with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Search', exact: true }).getByText('No matching results.')
+
+
+      36 |     .getByRole("button", { name: "Search results", exact: true })
+      37 |     .click();
+    > 38 |   await expect(search.getByText("No matching results.")).toBeVisible();
+         |                                                          ^
+      39 |   await page.goBack();
+      40 |   await expect(search.getByLabel("Result type")).toHaveValue("all");
+      41 |   await expect(
+        at /Users/log/Documents/code/csh-foundry/apps/studio/tests/e2e/search.spec.ts:38:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/search-global-search-keybo-ced5c-hemes-and-responsive-layout/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/search-global-search-keybo-ced5c-hemes-and-responsive-layout/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/search-global-search-keybo-ced5c-hemes-and-responsive-layout/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/search-global-search-keybo-ced5c-hemes-and-responsive-layout/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/e2e/search-c2.spec.ts:28:1 › C2 type discovery, narrowed objects, opaque identity reload and deletion 
+    tests/e2e/search.spec.ts:3:1 › global search keyboard, history, opening, themes and responsive layout 
+  12 passed (56.5s)
+ Container phase12-9ba5130bd4bd-minio-1  Stopping
+ Container phase12-9ba5130bd4bd-minio-1  Stopped
+ Container phase12-9ba5130bd4bd-minio-1  Removing
+ Container phase12-9ba5130bd4bd-minio-1  Removed
+ Network phase12-9ba5130bd4bd_default  Removing
+ Volume phase12-9ba5130bd4bd_minio-data  Removing
+ Volume phase12-9ba5130bd4bd_minio-data  Removed
+ Network phase12-9ba5130bd4bd_default  Removed
+Traceback (most recent call last):
+  File "/Users/log/Documents/code/csh-foundry/scripts/validate_phase12.py", line 129, in <module>
+    run(
+  File "/Users/log/Documents/code/csh-foundry/scripts/validate_phase12.py", line 74, in run
+    subprocess.run(list(cmd), cwd=root, env=env, check=True)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['uv', 'run', 'python', 'scripts/test_studio.py', 'search-c2.spec.ts', 'search.spec.ts', 'files-creation.spec.ts', 'files.spec.ts', 'studio-shell.spec.ts', 'theme.spec.ts', 'application-security.spec.ts']' returned non-zero exit status 1.

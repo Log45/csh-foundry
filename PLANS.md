@@ -3813,3 +3813,17 @@ contracts, necessary migrations, tests and documentation. Preserve existing A/B/
 the actual head (0032_global_search). Stop after D. C2 content/object-instance search, new resource
 families, lifecycle expansion, shared-environment mutation and deployment are not authorized.
 See ADR 0057 and docs/development/files-creation-d-report.md for implementation and executed checks.
+
+## Scoped authorization: Global search release C2 (2026-12-01)
+
+The user explicitly authorized C2: persisted dataset-column discovery, active published object-type
+metadata discovery, and bounded permission-aware operational-object search in the existing Studio
+Search. Authorized work includes backend services, additive contracts/migrations if measurements
+justify them, SDK/frontend changes, tests and documentation. Preserve C1 and D, existing governed
+services and PostgreSQL authority. No deployment, shared-environment mutation, additional resource
+families, lifecycle work, ontology publication changes, semantic/vector/LLM search or later release
+is authorized. Stop after C2. This addendum preserves all historical approvals.
+
+Implementation uses canonical metadata reads and a dedicated Objects mode narrowed to one ontology
+and type. Limits, lifecycle/version policies, security and actual executed validation are recorded
+in `docs/development/global-search-c2-report.md` and ADR 0058.

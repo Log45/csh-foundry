@@ -184,3 +184,114 @@ it("never reuses suggestions on reopen or when a query returns to its previous v
   view.rerender(<Harness params="q=A" enabled />);
   expect(screen.queryByText("Datasets")).toBeNull();
 });
+
+it("restores C2 scope and renders protected metadata as text with structured opening", async () => {
+  window.history.replaceState(
+    null,
+    "",
+    "/?workspace=search&search_kind=object&search_ontology_id=manufacturing&search_object_type_id=Factory&search_q=FAC%2Fa",
+  );
+  const object = {
+    kind: "object",
+    id: "FAC/a ?#東京",
+    name: "<script>name</script>",
+    description: "",
+    resource_type: "Object",
+    ontology_id: "manufacturing",
+    object_type_id: "Factory",
+    schema_version: "1.0.0",
+  };
+  const api = vi.fn().mockImplementation((path: string) =>
+    Promise.resolve(
+      path.endsWith("/open")
+        ? { target: "/?workspace=explorer" }
+        : {
+            results: [object],
+            has_more: false,
+            next_offset: null,
+            scope_notice: "One type only",
+            explorer_target: "/?workspace=explorer&ontology=manufacturing",
+          },
+    ),
+  ) as unknown as Client;
+  const navigate = vi.fn();
+  render(
+    <Search
+      api={api}
+      scope="tenant:user:policy"
+      ontology="wrong-selection"
+      navigate={navigate}
+    />,
+  );
+  expect(
+    (
+      screen.getByLabelText(
+        "Ontology ID (required for Objects)",
+      ) as HTMLInputElement
+    ).value,
+  ).toBe("manufacturing");
+  await screen.findByText("<script>name</script>");
+  expect(document.querySelector("script")).toBeNull();
+  expect(screen.getByText("One type only")).toBeTruthy();
+  fireEvent.click(
+    screen.getByRole("button", { name: "Open <script>name</script>" }),
+  );
+  await waitFor(() =>
+    expect(api).toHaveBeenCalledWith(
+      "/api/v1/studio/search/open",
+      "POST",
+      expect.objectContaining({
+        kind: "object",
+        id: object.id,
+        ontology_id: "manufacturing",
+        object_type_id: "Factory",
+        schema_version: "1.0.0",
+      }),
+    ),
+  );
+  await waitFor(() =>
+    expect(navigate).toHaveBeenCalledWith("/?workspace=explorer"),
+  );
+});
+
+it("shows searched version and bounded actual matching columns", async () => {
+  const api = vi.fn().mockResolvedValue({
+    results: [
+      {
+        ...item,
+        kind: "resource",
+        id: "e8eb5786-a4b4-426a-950d-d11d9f626684",
+        resource_type: "DATASET",
+        dataset_version_id: "v1",
+        matched_columns: ["<img onerror=alert(1)>", "temperature"],
+        columns_truncated: true,
+      },
+    ],
+    has_more: false,
+    next_offset: null,
+  }) as unknown as Client;
+  render(<Search api={api} scope="scope" ontology="" navigate={vi.fn()} />);
+  await screen.findByText("Dataset version v1");
+  expect(screen.getByText(/Matching columns: <img/)).toBeTruthy();
+  expect(document.querySelector("img")).toBeNull();
+});
+
+it("rejects an old open response after tenant A to B to A", async () => {
+  let resolveOpen: (result: unknown) => void = () => {};
+  const api = vi.fn().mockImplementation((path: string) =>
+    path.endsWith("/open")
+      ? new Promise((resolve) => {
+          resolveOpen = resolve;
+        })
+      : Promise.resolve(page),
+  ) as unknown as Client;
+  const navigate = vi.fn();
+  const view = render(
+    <Search api={api} scope="A" ontology="" navigate={navigate} />,
+  );
+  fireEvent.click(await screen.findByRole("button", { name: "Open Datasets" }));
+  view.rerender(<Search api={api} scope="B" ontology="" navigate={navigate} />);
+  view.rerender(<Search api={api} scope="A" ontology="" navigate={navigate} />);
+  await act(async () => resolveOpen({ target: "/?workspace=files" }));
+  expect(navigate).not.toHaveBeenCalled();
+});

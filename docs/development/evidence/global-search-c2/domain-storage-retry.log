@@ -1,0 +1,70 @@
+PASS disabled Compose profile requires no MinIO services
+ Network phase12-8a08cbfea974_default  Creating
+ Network phase12-8a08cbfea974_default  Created
+ Volume "phase12-8a08cbfea974_minio-data"  Creating
+ Volume "phase12-8a08cbfea974_minio-data"  Created
+ Container phase12-8a08cbfea974-minio-1  Creating
+ minio The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested 
+ Container phase12-8a08cbfea974-minio-1  Created
+ Container phase12-8a08cbfea974-minio-1  Starting
+ Container phase12-8a08cbfea974-minio-1  Started
+ Container phase12-8a08cbfea974-minio-1  Waiting
+ Container phase12-8a08cbfea974-minio-1  Healthy
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+ Container phase12-8a08cbfea974-minio-1  Restarting
+ Container phase12-8a08cbfea974-minio-1  Started
+ Container phase12-8a08cbfea974-minio-1  Running
+ Container phase12-8a08cbfea974-minio-1  Waiting
+ Container phase12-8a08cbfea974-minio-1  Healthy
+Bucket created successfully `local/foundry-artifacts`.
+Bucket created successfully `local/foundry-datasets`.
+Bucket created successfully `local/foundry-media`.
+Created policy `foundry-artifacts` successfully.
+PASS MinIO initialization repeated and bytes retained after restart
+============================= test session starts ==============================
+platform darwin -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/log/Documents/code/csh-foundry
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collected 144 items
+
+services/api/tests/test_artifacts.py ..............                      [  9%]
+services/api/tests/test_datasets.py .................................... [ 34%]
+.                                                                        [ 35%]
+services/api/tests/test_global_search_c2.py ........                     [ 40%]
+services/api/tests/test_files_creation.py .....                          [ 44%]
+services/api/tests/test_media_functions_automations.py ................. [ 56%]
+.......................                                                  [ 72%]
+services/api/tests/test_pipeline_graphs.py ..............                [ 81%]
+services/api/tests/test_applications.py ..........................       [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 144 passed, 3 warnings in 62.90s (0:01:02) ==================
+ Container phase12-8a08cbfea974-minio-1  Stopping
+ Container phase12-8a08cbfea974-minio-1  Stopped
+ Container phase12-8a08cbfea974-minio-1  Removing
+ Container phase12-8a08cbfea974-minio-1  Removed
+ Network phase12-8a08cbfea974_default  Removing
+ Volume phase12-8a08cbfea974_minio-data  Removing
+ Volume phase12-8a08cbfea974_minio-data  Removed
+ Network phase12-8a08cbfea974_default  Removed

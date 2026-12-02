@@ -6,7 +6,7 @@ import { useContext, useEffect, useState } from "react";
 import type { Client } from "@/lib/api";
 import type { components } from "@/lib/api-schema";
 import { ArtifactContext } from "@/features/artifacts";
-import { Field, Notice, useTask } from "@/components/ui";
+import { Field, Notice, Result, useTask } from "@/components/ui";
 
 type Version = components["schemas"]["DatasetVersionView"];
 export function CreateDatasetPanel({
@@ -74,6 +74,40 @@ export function DatasetPanel({
   onBusyChange?: (busy: boolean) => void;
 }) {
   const context = useContext(ArtifactContext);
+  const searchedVersion =
+    typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("dataset_version")
+      : null;
+  const [searched, setSearched] = useState<Version>();
+  const [searchedError, setSearchedError] = useState(false);
+  useEffect(() => {
+    if (!searchedVersion) return;
+    let live = true;
+    let generation = 0;
+    setSearched(undefined);
+    setSearchedError(false);
+    const refresh = () => {
+      const token = ++generation;
+      setSearchedError(false);
+      setSearched(undefined);
+      void api<Version>(
+        `/api/v1/datasets/${dataset}/versions/${encodeURIComponent(searchedVersion)}`,
+      ).then(
+        (v) => {
+          if (live && generation === token) setSearched(v);
+        },
+        () => {
+          if (live && generation === token) setSearchedError(true);
+        },
+      );
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => {
+      live = false;
+      window.removeEventListener("focus", refresh);
+    };
+  }, [api, dataset, searchedVersion]);
   const [versions, setVersions] = useState<Version[]>([]);
   const [offset, setOffset] = useState(0);
   const [file, setFile] = useState<File | null>(null);
@@ -146,8 +180,18 @@ export function DatasetPanel({
     return response;
   }
   return (
-    <details open={expanded || undefined}>
+    <details open={expanded || !!searchedVersion || undefined}>
       <summary>Dataset versions, schema and preview</summary>
+      {searchedVersion && (
+        <p role="status">
+          {searchedError
+            ? "Searched dataset version is unavailable."
+            : searched
+              ? `Searched dataset version ${searched.id} · ${searched.state}`
+              : "Checking searched dataset version…"}
+        </p>
+      )}
+      {searched && <Result value={searched.result} />}
       {task.error && (
         <Notice>
           {task.error}. Check permissions and storage availability; pending

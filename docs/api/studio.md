@@ -79,3 +79,32 @@ already committed version. Filename, byte count, SHA-256, source and dataset for
 conflicts return 409. Authority is rechecked on every replay. Calls omitting it create fresh versions.
 This reuses durable version identities, rather than adding a general idempotency service. Do not
 reuse an upload ID after authorized pending-version cleanup. See ADR 0057 for recovery boundaries.
+
+## Global search C2
+
+Search adds `kind=object_type|object`, optional `ontology_id` and `object_type_id`. Object types come
+from authorized active published schemas without selecting an ontology. All preserves registered
+resource identities and suppresses duplicate canonical type references; Object types always uses
+canonical ontology/type identity. Registry references to inactive versions are excluded.
+
+Full Search adds literal column-name matching on the highest-sequence eligible committed dataset
+schema. Results add `dataset_version_id`, `matched_columns` (maximum five) and `columns_truncated`.
+Pending, failed and incomplete versions do not replace eligible schemas; datasets without one retain
+name/description search. Quicksearch remains title-only. See ADR 0058 for precise version semantics.
+
+Objects mode requires ontology/type narrowing, searches exactly one type and requires schema plus
+object-query authority. It matches exact case-sensitive canonical IDs and up to two permitted scalar
+string name fields (`name`, lower-first-letter Type ID + `Name`). Hidden fields cannot influence
+predicates, labels or ranking. Empty queries return no instances. Object queries permit 8192 characters,
+limit 25, offset 1000, with a 2000ms SQL matching statement timeout; C1 metadata bounds remain unchanged.
+Resource/Project filters cannot be combined with Objects. `scope_notice` explains actual coverage and
+identity-only limitations; `explorer_target` offers continuation. No counts/facets are returned.
+
+Operational `SearchIdentity` uses `kind=object_type|object`, string `id`, `ontology_id`,
+`object_type_id`, `schema_version`; instances may contain slashes/Unicode/punctuation. Search open
+accepts these fields and optional `dataset_version_id` for dataset resources. It rechecks current
+schema/access/existence, returning allowlisted Manager/Explorer/Files query URLs. Object responses
+also include optional `object_detail` in the existing QueryObject shape with SQL-projected visible
+properties only (maximum 32). Activation mismatch returns `search_schema_changed` (409); deleted or
+revoked objects fail closed. Operational identities never enter resource favorites/history. SDK
+methods remain `client.studio.search` and `client.studio.searchOpen` with regenerated additive types.

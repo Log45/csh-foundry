@@ -1,0 +1,76 @@
+..........FF.s                                                           [100%]
+=================================== FAILURES ===================================
+_________ test_active_type_discovery_registry_identity_and_collisions __________
+
+world = World(engine=Engine(postgresql+psycopg://log@127.0.0.1:55489/postgres), sessions=sessionmaker(class_='Session', bind=E...MaintenanceTask', target_type='Employee', cardinality='many_to_one', inverse_name='assignedToTask')), action_types=()))
+
+    def test_active_type_discovery_registry_identity_and_collisions(world):  # noqa: F811
+        w = world
+        # Draft only is outside discovery.
+>       w.registry.save_draft(w.actor, w.definition)
+        ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'RegistryService' object has no attribute 'save_draft'
+
+services/api/tests/test_global_search_c2.py:51: AttributeError
+___________ test_label_identity_paging_deletion_activation_and_scope ___________
+
+world = World(engine=Engine(postgresql+psycopg://log@127.0.0.1:55489/postgres), sessions=sessionmaker(class_='Session', bind=E...MaintenanceTask', target_type='Employee', cardinality='many_to_one', inverse_name='assignedToTask')), action_types=()))
+
+    def test_label_identity_paging_deletion_activation_and_scope(world):  # noqa: F811
+        w = world
+        active(w)
+        svc = StudioService(w.sessions, w.registry.authorizer)
+        opaque = "FAC/a ?#東京"
+        w.objects.create(w.actor, w.definition.id, factory(opaque, factoryName="Unique label"))
+        w.objects.create(w.actor, w.definition.id, machine("MCH-1", machineName="Unique label"))
+        for i in range(30):
+            w.objects.create(w.actor, w.definition.id, factory(f"FAC-{i:03}", factoryName="Common"))
+        page = search(svc, w.actor, query(q="Common"))
+        assert len(page.results) == 25 and page.has_more and page.next_offset == 25
+        tail = search(svc, w.actor, query(q="Common", offset=25))
+        assert len(tail.results) == 5 and not tail.has_more
+        assert len({r.id for r in page.results + tail.results}) == 30
+        assert "Other types are outside" in page.scope_notice
+        assert search(svc, w.actor, SearchQuery(kind="object")).scope_notice
+        assert not search(svc, w.actor, query()).results
+        exact = search(svc, w.actor, query(q=opaque)).results[0]
+        assert exact.name == "Unique label" and exact.id == opaque
+        assert len(search(svc, w.actor, query(q="Unique")).results) == 1
+        identity = exact.model_dump(
+            include={"kind", "id", "ontology_id", "object_type_id", "schema_version"}
+        )
+        opened = open_result(svc, w.actor, SearchOpen(**identity))
+        assert parse_qs(urlsplit(opened.target).query)["explorer_object"] == [opaque]
+        assert opened.object_detail.properties["factoryName"] == "Unique label"
+        assert not svc.get(w.actor).recent
+        with w.sessions.begin() as s:
+            s.execute(
+                delete(Object).where(Object.tenant_id == w.actor.tenant_id, Object.object_id == opaque)
+            )
+        assert not search(svc, w.actor, query(q=opaque)).results
+        with pytest.raises(ApplicationError):
+            open_result(svc, w.actor, SearchOpen(**identity))
+        changed = w.definition.model_copy(update={"version": "1.1.0"})
+>       w.registry.save_draft(w.actor, changed)
+        ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'RegistryService' object has no attribute 'save_draft'
+
+services/api/tests/test_global_search_c2.py:122: AttributeError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Users/log/Documents/code/csh-foundry/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED services/api/tests/test_global_search_c2.py::test_active_type_discovery_registry_identity_and_collisions
+FAILED services/api/tests/test_global_search_c2.py::test_label_identity_paging_deletion_activation_and_scope
+2 failed, 11 passed, 1 skipped, 3 warnings in 9.53s

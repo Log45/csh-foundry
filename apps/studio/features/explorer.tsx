@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ontologyPath,
   type Client,
@@ -25,7 +25,18 @@ export function Explorer({
   id: string;
   schema: Schema;
 }) {
-  const [type, setType] = useState(schema.object_types?.[0]?.id ?? ""),
+  const deep = new URLSearchParams(
+    typeof window === "undefined" ? "" : window.location.search,
+  );
+  const initialType = deep.get("explorer_type");
+  const initialObject = deep.get("explorer_object");
+  const expectedSchema = deep.get("explorer_schema");
+  const [deepError, setDeepError] = useState(false);
+  const [type, setType] = useState(
+      schema.object_types?.find((t) => t.id === initialType)?.id ??
+        schema.object_types?.[0]?.id ??
+        "",
+    ),
     [property, setProperty] = useState(""),
     [operator, setOperator] = useState("eq"),
     [operand, setOperand] = useState(""),
@@ -43,6 +54,47 @@ export function Explorer({
   const task = useTask(),
     typed = schema.object_types?.find((t) => t.id === type),
     base = ontologyPath(id);
+  useEffect(() => {
+    if (!initialObject || !initialType) return;
+    let live = true;
+    let generation = 0;
+    const refresh = async () => {
+      const current = ++generation;
+      setDetail(undefined);
+      setPage(undefined);
+      setDeepError(false);
+      try {
+        if (expectedSchema !== schema.version) throw Error("Schema changed");
+        const typed = schema.object_types?.find((t) => t.id === initialType);
+        if (!typed) throw Error("Type unavailable");
+        const result = await api<{ object_detail: unknown }>(
+          "/api/v1/studio/search/open",
+          "POST",
+          {
+            kind: "object",
+            id: initialObject,
+            ontology_id: id,
+            object_type_id: initialType,
+            schema_version: expectedSchema,
+          },
+        );
+        const data = result.object_detail;
+        if (live && generation === current) setDetail(data);
+      } catch {
+        if (live && generation === current) setDeepError(true);
+      }
+    };
+    void refresh();
+    const focus = () => {
+      void refresh();
+    };
+    window.addEventListener("focus", focus);
+    return () => {
+      live = false;
+      generation++;
+      window.removeEventListener("focus", focus);
+    };
+  }, [api, id, schema.version, initialType, initialObject, expectedSchema]);
   function query(): Query {
     if (advanced) return JSON.parse(advanced);
     const field = typed?.properties.find((p) => p.id === property);
@@ -86,6 +138,13 @@ export function Explorer({
   }
   return (
     <Task title="Object explorer & Object Sets">
+      {initialObject && (
+        <p role="status">
+          {deepError
+            ? "Object unavailable or schema changed. Refresh Search and try again."
+            : `Selected object ${initialObject}`}
+        </p>
+      )}
       <p>
         Queries, projections and traversals use current backend row and property
         permissions. Saved Object Sets last for this workspace session.

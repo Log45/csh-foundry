@@ -254,17 +254,45 @@ export function Manager({
   const current = versions.find((v) => v.definition.version === version),
     dirty = !!schema && json(schema) !== saved;
   async function load(preferred = version) {
-    const list = await api<Version[]>(
+    const target = new URLSearchParams(window.location.search);
+    const requestedSchema = target.get("manager_schema");
+    const requestedType = target.get("manager_type");
+    if (requestedSchema && requestedType && !preferred) {
+      await api("/api/v1/studio/search/open", "POST", {
+        kind: "object_type",
+        id: requestedType,
+        ontology_id: id,
+        object_type_id: requestedType,
+        schema_version: requestedSchema,
+      });
+    }
+    let list = await api<Version[]>(
       `${base}/versions?limit=100&offset=${page * 100}`,
     );
+    if (
+      requestedSchema &&
+      !list.some((v) => v.definition.version === requestedSchema)
+    ) {
+      list = [
+        await api<Version>(`${base}/versions/${segment(requestedSchema)}`),
+        ...list,
+      ];
+    }
     setVersions(list);
     const chosen =
-      list.find((v) => v.definition.version === preferred) ?? list[0];
+      list.find(
+        (v) => v.definition.version === (preferred || requestedSchema),
+      ) ?? list[0];
     if (chosen) {
       selectVersion(chosen.definition.version);
       setSchema(chosen.definition);
       setSaved(json(chosen.definition));
-      selectType(chosen.definition.object_types?.[0]?.id ?? "");
+      selectType(
+        chosen.definition.object_types?.find((t) => t.id === requestedType)
+          ?.id ??
+          chosen.definition.object_types?.[0]?.id ??
+          "",
+      );
     } else {
       setSchema(undefined);
       selectVersion("");

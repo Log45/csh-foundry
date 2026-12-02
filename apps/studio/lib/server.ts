@@ -650,7 +650,15 @@ export function allowed(path: string, method: string) {
       (k) =>
         ![
           ...(pathname === "/api/v1/studio/search"
-            ? ["q", "mode", "kind", "creator", "updated_after"]
+            ? [
+                "q",
+                "mode",
+                "kind",
+                "creator",
+                "updated_after",
+                "ontology_id",
+                "object_type_id",
+              ]
             : []),
           "days",
           "batch",
